@@ -4,6 +4,11 @@
   "relativePath": "/products/arduino-libraries/",
   "children": [
     {
+      "name": "Platform Integration",
+      "id": "integrations",
+      "relativePath": "/products/arduino-libraries/integrations/"
+    },
+    {
       "name": "Tc Menu library",
       "id": "tc-menu",
       "relativePath": "/products/arduino-libraries/tc-menu/",

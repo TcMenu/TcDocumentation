@@ -6,6 +6,7 @@ author: "system"
 showChildren: true
 type: "blog"
 toc_needed: true
+banner: "/products/arduino-libraries/images/front/collage-of-boards.jpg"
 ---
 
 ## Libraries Maintained actively by us
@@ -19,29 +20,32 @@ Arduino and PicoSDK libraries that we have written and actively maintain. You ca
 * [tcUnicodeHelper](${relRef("tc-unicode-helper.md")}) UTF-8 unicode support for Adafruit_GFX, tcMenu, U8G2, LTDC, and TFT_eSPI.
 * [LiquidCrystalIO](${relRef("liquidcrystal-io.md")}) a task manager friendly fork of the Arduino LCD library that works over many IO devices.
 
-The above libraries support a wide range of hardware, including nearly every official Arduino board, most ESP boards, along with PicoSDK, StmCube, ESP-IDF, and mbed boards with or without an RTOS. We test our releases on the boards below. 
-
 ## What boards do our libraries support?
 
-| Platform             | Processor     | Libraries    | Locking           | DAC | Developer boards we test with   | 
-|----------------------|---------------|--------------|-------------------|-----|---------------------------------|
-| Arduino              | AVR           | Fully tested | `ATOMIC_BLOCK`    | No  | MEGA 2560, WifiR2               |
-| Arduino              | SAMD          | Fully tested | `primask/barrier` | Yes | MKR1300                         |
-| Arduino              | R4 Uno/Nano   | Fully tested | `std::atomic`     | Yes | R4 Uno, R4 Nano                 |
-| Seeed Arduino        | SAMD          | Fully tested | `primask/barrier` | Yes | MG126 board                     |
-| Arduino              | nrf52840      | Fully tested | `std::atomic`     | Yes | Nano 33 BLE devices             |
-| Teensy               | IMXRT1062DVL6 | Fully tested | `std::atomic`     | No  | Teensy 4.0, TFT, encoder        |
-| Arduino EarlePH      | RPI Pico      | Fully tested | `CriticalSection` | No  | Raspberry PI pico, TFT, encoder |
-| Pico-SDK/CMake       | RP2040/Pico   | Fully tested | `CriticalSection` | No  | Tested fully within TcLibSDK    |
-| Arduino              | ESP8266       | Fully tested | `xt_rsil/barrier` | No  | Node MCU, Heltek Wifi 8         |
-| Arduino or ESP32-IDF | ESP32         | Fully tested | `std::atomic`     | Yes | Wifi32, AZ Dev Kit              |
-| Arduino or ESP32-IDF | ESP32S2       | Fully tested | `Atomic`          | Yes | ESP32S2 Saloma                  |
-| Arduino or ESP32-IDF | ESP32S3       | Fully tested | `std::atomic`     | No  | ESP32S3 Tiny                    |
-| Arduino or ESP32-IDF | ESP32Cx       | User tested  | `RISCV barrier`   | Yes | ESP32C3 tiny                    |
-| Stm32Duino           | STM32F4       | Fully tested | `std::atomic`     | Yes | Nucleo STM32F4x9ZI OLED         |
-| STM32Cube            | STM32F4       | Fully tested | `Atomic`          | Yes | Nucleo STM32F4x9ZI OLED, LTDC   |
-| Photon               | Particle      | User tested  | `primask/barrier` | No  | Unknown, user tested            |  
-| Arduino              | SAM           | Compilation  | `primask/barrier` | Yes | Arduino Due compile test only   |
+As you can see, tcMenu framework supports a wide range of hardware, including nearly every official Arduino board, most ESP boards, along with PicoSDK, StmCube, ESP-IDF, and mbed boards with or without an RTOS. We test our releases on the boards below. 
+
+| Platform                                                     | Processor     | Libraries    | Locking           | DAC | Developer boards we test with   | 
+|--------------------------------------------------------------|---------------|--------------|-------------------|-----|---------------------------------|
+| [Arduino](${relRef("arduino-integration.md")})               | AVR           | Fully tested | `ATOMIC_BLOCK`    | No  | MEGA 2560, WifiR2               |
+| [Arduino](${relRef("arduino-integration.md")})               | SAMD          | Fully tested | `primask/barrier` | Yes | MKR1300                         |
+| [Arduino](${relRef("arduino-integration.md")})               | R4 Uno/Nano   | Fully tested | `std::atomic`     | Yes | R4 Uno, R4 Nano                 |
+| [Arduino - Seeed](${relRef("arduino-integration.md")})       | SAMD          | Fully tested | `primask/barrier` | Yes | MG126 board                     |
+| [Arduino](${relRef("arduino-integration.md")})               | nrf52840      | Fully tested | `std::atomic`     | Yes | Nano 33 BLE devices             |
+| [Arduino - Teensy](${relRef("arduino-integration.md")})      | IMXRT1062DVL6 | Fully tested | `std::atomic`     | No  | Teensy 4.0, TFT, encoder        |
+| [Arduino - EarlePH](${relRef("arduino-integration.md")})     | RP2040/Pico   | Fully tested | `CriticalSection` | No  | Raspberry PI pico, TFT, encoder |
+| [Pico-SDK CMake](${relRef("picosdk-integration.md")})        | RP2040/Pico   | Fully tested | `CriticalSection` | No  | Tested fully within TcLibSDK    |
+| [Arduino](${relRef("arduino-integration.md")})               | ESP8266       | Fully tested | `xt_rsil/barrier` | No  | Node MCU, Heltek Wifi 8         |
+| [Arduino](${relRef("arduino-integration.md")})               | ESP32         | Fully tested | `std::atomic`     | Yes | Wifi32, AZ Dev Kit              |
+| [Arduino](${relRef("arduino-integration.md")})               | ESP32S2       | Fully tested | `Atomic`          | Yes | ESP32S2 Saloma                  |
+| [Arduino](${relRef("arduino-integration.md")})               | ESP32S3       | Fully tested | `std::atomic`     | No  | ESP32S3 Tiny                    |
+| [Arduino](${relRef("arduino-integration.md")})               | ESP32Cx       | User tested  | `RISCV barrier`   | Yes | ESP32C3 tiny                    |
+| [ESP32-IDF 5.5 CMake](${relRef("esp32-idf-integration.md")}) | ESP32Cx       | Fully tested | `std::atomic`     | No  | ESP32Cx OLED and encoder        |
+| [ESP32-IDF 5.5 CMake](${relRef("esp32-idf-integration.md")}) | ESP32/ESP32Sx | Fully tested | `std::atomic`     | Yes | ESP32S2 OLED and encoder        |
+| [Stm32Duino - Arduino](${relRef("arduino-integration.md")})  | STM32F4       | Fully tested | `std::atomic`     | Yes | Nucleo STM32F4x9ZI OLED         |
+| [STM32CubeMX CMake](${relRef("stm32cube-integration.md")})   | STM32F4       | Fully tested | `Atomic`          | Yes | Nucleo STM32F4x9ZI OLED, LTDC   |
+| [Zephyr West CMake](${relRef("zephyr-integration.md")})      | STM32F4       | Fully tested | `Atomic`          | Yes | Nucleo STM32F4x9ZI OLED         |
+| [mbed 6.0 RTOS](${relRef("mbed-integration.md")})   | STM32F4       | Fully tested | `Atomic`          | Yes | Nucleo STM32F4x9ZI OLED, LTDC   |
+| [Arduino - Photon](${relRef("arduino-integration.md")})        | Particle      | User tested  | `primask/barrier` | No  | Unknown, user tested            |  
 
 ### CAS and thread safety notes: 
 
@@ -49,7 +53,37 @@ From 5.0, the default library behavior is to try and use `std::atomic`. If it is
 
 In summary, as long as you don't see a critical warning in compiler output, your board is most likely safe and fully supported.
 
-Below we explain how the library detects the platform and what it does.
+Below we explain how the library detects the platform and how it provides thread safety. This is an approximate and simplified pseudocode representation:
+
+ ```
+If board is MBED based
+   Use mbed CAS operations
+Else if board is AVR based
+   Use AVR ATOMIC_BLOCK for lock based operations
+Else If std::atomic available?
+    If integer32 lock free?
+        Use std::atomic compare_and_exchange_strong
+    Else if PicoSDK detected
+        Use PicoSDK critical section
+    Else if ARM processor
+        Use primask/barrier
+    Else if board is ESP based
+        Use ESP based memory barrier
+    Else if board is RISKV based
+        Use RISKV based memory barrier
+    End If
+Else (std::atomic not present)
+    If ARM processor
+        Use primask/barrier
+    Else if board is ESP based
+        Use ESP based memory barrier
+    Else if board is RISKV based
+        Use RISKV based memory barrier
+    Else
+        Warn that interrupts/nointerrupts fallback is used
+    End If
+End if
+ ```
 
 1. Default case `std::atomic` if integer is always lock-free, we are using `std::atomic` `compare_and_exchange_strong`. This provides true CAS and highest performance.
 2. ARM `primask/barrier` fallback: if the hardware does not support true CAS (E.G. Cortex-M0), we are emulating at least `compare_and_exchange_strong` with machine instructions to ensure atomicity.
@@ -60,6 +94,19 @@ Below we explain how the library detects the platform and what it does.
 7. The last resort is to fallback to interrupts/nointerrupts. This is not safe and will emit a critical warning.
 
 Additionally, note that on ESP boards we call yield more often within the run loop to prevent watchdog resets.
+
+## Platform integration
+
+The platform guides describe how the libraries select their GPIO, I2C, SPI and task scheduling integrations:
+
+* [Arduino](${relRef("arduino-integration.md")})
+* [ESP32-IDF](${relRef("esp32-idf-integration.md")})
+* [STM32Cube](${relRef("stm32cube-integration.md")})
+* [PicoSDK](${relRef("picosdk-integration.md")})
+* [mbed](${relRef("mbed-integration.md")})
+* [Zephyr](${relRef("zephyr-integration.md")})
+
+The build flags below apply across the libraries; platform selection flags and platform-specific requirements are described in the guides.
 
 ## Defining Build Flags and Platform settings
 
@@ -156,21 +203,6 @@ Simple collections circular buffer is thread and interrupt safe, this is achieve
 
 * `TMIOA_FORCE_ARDUINO_MBED` force Arduino mbed for an undetected mbed board.
 * `SC_USE_ARM_ASM_CAS` **advanced users only**, force the use of ARM LDREX/STREX where we've not carefully tested it.
-
-## Java UIs and frameworks
-
-In addition to this the Java UI framework which is heavily based on JavaFX is used for the designer, embedCONTROL UI and embedded java apps is tested on a wide range of hardware, we suggest using the excellent [Liberica JDK](https://bell-sw.com/) as it has JavaFX built in, and a 32bit build for Raspberry PI available.
-
-| Platform       | Designer     | embedCONTROL | Java Embedded | JDK Used |
-|----------------|--------------|--------------|---------------|----------|
-| Windows 10/11  | Fully tested | Fully tested | Fully tested  | Liberica |
-| MacOS          | Fully tested | Fully tested | Fully tested  | Liberica |
-| Ubuntu desktop | Fully tested | Fully tested | Fully tested  | Liberica |
-| Raspberry PI   | Fully tested | Fully tested | Fully tested  | Liberica |
-
-## JavaScript embedCONTROL.JS
-
-The webserver version of embedCONTROL is built in TypeScript, we target most modern browsers and test with desktop and mobile version of both Chrome and Safari. The generated website is highly standards compliant, based on React.JS, and therefore should work with a very wide range of browsers.
 
 ## Are there differences between platforms
 
