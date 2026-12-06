@@ -41,6 +41,7 @@ Need help with a commercial design, or want a customised version for your hardwa
 ## Switches, keyboards and rotary encoders 
 
 * [Using switches and rotary encoders for debounced input](${relRef("switches-rotary-encoder-documentation.md")})
+* [Using the ISR based rotary encoder](${relRef("isr-based-rotary-encoder.md")})
 * [Using the keyboard manager for matrix style keyboards and keypads](${relRef("matrix-keyboard-keypad-manager.md")})
 * [Touch screen interfaces for Arduino and mbed](${relRef("touch-screen-support.md")})
 * [Analog Joysticks for Arduino and mbed](${relRef("using-analog-joysticks.md")})
