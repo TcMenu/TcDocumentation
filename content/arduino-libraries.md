@@ -9,16 +9,22 @@ toc_needed: true
 banner: "/products/arduino-libraries/images/front/collage-of-boards.jpg"
 ---
 
-## Libraries Maintained actively by us
+## Library reference index
 
-Arduino and PicoSDK libraries that we have written and actively maintain. You can use these safely in the knowledge that there is both [community](${relRef("community-help.md")}) and [commercial support](${relRef("training-support.md")}) available.
+Below are the libraries that we have written and actively maintain. You can use these safely in the knowledge that there is both [community](${relRef("community-help.md")}) and [commercial support](${relRef("training-support.md")}) available. They work across a wide range of boards including Arduino, PicoSDK, STM32Cube, ESP32-IDF, Zephyr and mbed6 (fully listed out below).
 
-* [TcMenuLog](${relRef("tc-menu-log.md")}) a simple logging library that all other libraries use.
-* [TaskManagerIO](${relRef("taskmanager-io.md")}) provides per-platform atomics, coroutine style event and task scheduling services.
-* [IoAbstraction](${relRef("io-abstraction.md")}) provides platform abstractions, user input, EEPROM and IO helper classes.
-* [tcMenu](${relRef("tc-menu.md")}) a fully fledged embedded menu framework with a designer UI and IoT capabilities
-* [tcUnicodeHelper](${relRef("tc-unicode-helper.md")}) UTF-8 unicode support for Adafruit_GFX, tcMenu, U8G2, LTDC, and TFT_eSPI.
-* [LiquidCrystalIO](${relRef("liquidcrystal-io.md")}) a task manager friendly fork of the Arduino LCD library that works over many IO devices.
+tcMenu builds on IoAbstraction for input and hardware access, and TaskManagerIO for scheduling and events. These libraries also use TcMenuLog. They can be used separately; LiquidCrystalIO and tcUnicodeHelper provide display and text support where needed.
+
+The guide links are starting points, and the API links lead to generated reference documentation where available. See the [platform table](#what-boards-do-our-libraries-support) and [integration guides](#platform-integration) below for board-specific support and setup.
+
+| Library and purpose | Guide | API reference | Source |
+|---|---|---|---|
+| tcMenu — menus, designer and remote control | [tcMenu guide](${relRef("tc-menu.md")}) | [API](${refdocs("/tcmenu/html/index.html")}) | [GitHub](https://github.com/TcMenu/tcMenu) |
+| IoAbstraction — hardware, input and EEPROM abstractions | [IoAbstraction guide](${relRef("io-abstraction.md")}) | [API](${refdocs("/ioabstraction/html/index.html")}) | [GitHub](https://github.com/TcMenu/IoAbstraction) |
+| TaskManagerIO — scheduling, events and atomics | [Scheduling guide](${relRef("task-manager-scheduling-guide.md")}) | [API](${refdocs("/taskmanagerio/html/index.html")}) | [GitHub](https://github.com/TcMenu/TaskManagerIO) |
+| TcMenuLog — lightweight logging | [TcMenuLog guide](${relRef("tc-menu-log.md")}) | See guide | [GitHub](https://github.com/TcMenu/TcMenuLog) |
+| tcUnicodeHelper — UTF-8 text for displays | [Unicode guide](${relRef("tc-unicode-helper.md")}) | [API](${refdocs("/tc-unicode-helper/html/index.html")}) | [GitHub](https://github.com/TcMenu/tcUnicodeHelper) |
+| LiquidCrystalIO — HD44780 displays over device pins or IO expanders | [LiquidCrystalIO guide](${relRef("liquidcrystal-io.md")}) | See guide | [GitHub](https://github.com/TcMenu/LiquidCrystalIO) |
 
 ## What boards do our libraries support?
 

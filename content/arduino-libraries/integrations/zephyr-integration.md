@@ -29,14 +29,15 @@ Zephyr mapping system works by creating an array of `ZephyrGpioMapping` which ho
 ```
 // 1. globally define the tree mapping
 static const gpio_dt_spec dcPin  = GPIO_DT_SPEC_GET(ZEPHYR_USER, disp_dc_gpios);
+static const pinid_t dcIoaPin = 5;
 
 void setup() {
-    // 2. tell ioAbstraction about it, this says dcPin is pin 5 in the 
-    appendIoaPin(ZephyrGpioMapping(dcPin, 5));
+    // 2. map dcPin to IoAbstraction pin 5
+    appendIoaPin(ZephyrGpioMapping(dcPin, dcIoaPin));
 
     // 3. then use regular IoAbstraction APIs or use the field in tcMenu!
-    internalDigitalDevice().pinMode(5, OUTPUT);
-    internalDigitalDevice().digitalWriteS(5, HIGH);
+    internalDigitalDevice().pinMode(dcIoaPin, OUTPUT);
+    internalDigitalDevice().digitalWriteS(dcIoaPin, HIGH);
 }
 ```
 

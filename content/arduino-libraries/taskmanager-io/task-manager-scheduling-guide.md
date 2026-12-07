@@ -81,15 +81,18 @@ To enable (if support is available on your board), set add the following flag to
     
 Should you wish to provide an instance of a class for scheduling then you extend from `Executable` and implement the `exec()` method, every time the task runs, the `exec` method will be called. The optional parameter deleteWhenDone can be set to true to indicate the object was allocated using `new` and should be deleted when the task completes (or is cancelled). 
 
+    const bool deleteWhenDone = false; 
     class MyScheduledClass : public Executable {
-        public void exec() override {
+    public:
+        void exec() override {
             // your task code here
         } 
     };
     MyScheduledClass schedInstance;
     
-    taskManager.schedule(onceSeconds(1), &schedInstance);
-    taskManager.schedule(onceSeconds(1), &schedInstance, [deleteWhenDone=false]);
+    void setup() {
+        taskManager.schedule(onceSeconds(1), &schedInstance, deleteWhenDone);
+    }
 
 ### Scheduling for immediate execution on task manager
 
