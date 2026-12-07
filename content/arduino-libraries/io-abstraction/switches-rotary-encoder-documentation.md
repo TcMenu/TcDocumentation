@@ -109,11 +109,13 @@ For both callback and listener forms of addSwitch you can also invert the logic 
 
 ## Using a rotary encoder
 
-Rotary encoders are fully supported within `switches`. As of 2.3 they do not need an interrupt in order to work properly, if switches polling mode is "poll everything" the library just polls faster than usual and no interrupts are needed. However, in other polling modes an interrupt capable A pin is needed. Using this library makes working with such encoders simple. Note that rotary encoders use the same IO device that you configured for switches during initialisation - (we fully test encoders on Arduino/mbed pins, PCF8574 and MCP23017).
+Rotary encoders are fully supported within `switches` with two options, [the ISR based rotary encoder more resilient to long-running tasks](${relRef("isr-based-rotary-encoder.md")}) and this option here. The ISR based encoder has the advantage that it is less affected by long-running tasks, whereas the regular encoder does not need an interrupt in order to work properly. 
+
+Apart from ISR encoder that by nature is always interrupt based, there are a few different polling modes, if switches polling mode is "poll everything" the library just polls faster than usual and no interrupts are needed. However, in other polling modes an interrupt capable A pin is needed. Using this library makes working with such encoders simple. Note that rotary encoders use the same IO device that you configured for switches during initialization - (we fully test encoders on Arduino/mbed pins, PCF8574 and MCP23017).
 
 The switches library will arrange for the interrupt callbacks internally, so all you need to do is follow the instructions below.
 
-### First initialise the encoder within setup()  
+### First initialize the encoder within setup()  
 
 Before creating any encoder objects, we need to create a callback function:
 

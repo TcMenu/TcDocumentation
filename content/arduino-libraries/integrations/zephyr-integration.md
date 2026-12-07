@@ -35,8 +35,8 @@ void setup() {
     appendIoaPin(ZephyrGpioMapping(dcPin, 5));
 
     // 3. then use regular IoAbstraction APIs or use the field in tcMenu!
-    internalDigitalDevice().pinMode(1, OUTPUT);
-    internalDigitalDevice().digitalWriteS(1, HIGH);
+    internalDigitalDevice().pinMode(5, OUTPUT);
+    internalDigitalDevice().digitalWriteS(5, HIGH);
 }
 ```
 

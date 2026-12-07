@@ -34,20 +34,30 @@ Both A and B should be wired to the board. Depending on the length of wires you 
 
 Instead of the prior method where we had a helper function to create the encoder, the state-machine encoder uses builder syntax to create the encoder.
 
-We start with an instance of the builder, normally on the stack. Then we configure the builder with the GPIO pins and the callback function.
+We start by initializing switches, and then create  an instance of the builder, normally on the stack. Once the builder is configured (with the GPIO pins and the callback function) we can build the encoder. Lastly, we add the encoder button to the `switches` library so it monitors for button presses.
 
 ```
-void setup() {
+void setupEncoderAndButton() {
+    // first initialise switches library (handle buttons and encoders)
+    switches.init(asIoRef(internalDigitalDevice()), SWITCHES_POLL_KEYS_ONLY, true);
+
+    // create the encoder and add it to the switches library
     StateRotaryEncoderBuilder builder;
-    encoder = builder.withEncoderPins(2, 3) // GPIO pins for A and B.
-        .withPullUpInput(true | false)      // Enable pull-up input.
-        .withListener(&classListener)       // register a callback object.
-        .build();                           // build the encoder.
+    bool ok = builder.withEncoderPins(pinA, pinB)
+        .withPullUpInput(true | false)
+        .withListener(&classListener)   // or withCallback(..) function
+        .build();
+
+    // Then register with switches for the encoder select button
+    switches.onRelease(pinSel, [](pinid_t key, const bool held) { 
+        // called when button is pressed down. 
+    });
+
 ```
 
 You can consult the [IoAbstraction reference documentation](https://www.thecoderscorner.com/ref-docs/ioabstraction/html/_state_machine_encoder_8h.html) for more details on the builder methods.
 
-## Boards that are known to be supported
+## Boards that are known to be supported for ISR encoder
 
 * **All AVR boards**, uses inbuilt macros to query the IO registers directly.
 * **Nearly all ESP32 and ESP8266** boards are supported for hardware interrupts. Uses direct API calls.
@@ -56,3 +66,5 @@ You can consult the [IoAbstraction reference documentation](https://www.thecoder
 * **Teensy boards** are supported and use fastDigitalRead.
 * **RP2040 Pico boards using EarlePH core** are supported and use direct API calls.
 * **PicoSDK, STM32Cube, Zephyr** always map down to interrupt safe API calls
+
+If you have a board that is not supported, you'll see this warning: `Hardware rotary encoder not implemented for this platform`.
