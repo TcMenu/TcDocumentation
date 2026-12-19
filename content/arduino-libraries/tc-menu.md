@@ -1,6 +1,6 @@
 ---
 title: "tcMenu - Embedded menu designer and library"
-description: ""
+description: "tcMenu is an Apache-licensed embedded menu designer and library for Arduino, ESP32-IDF, Pico SDK, STM32Cube, Zephyr, and mbed with display, input, and IoT support."
 date: "2017-10-11"
 author:  "system"
 showChildren: false
@@ -11,7 +11,7 @@ banner: "/products/arduino-libraries/images/front/tcMenu-banner.png"
 titleimg: "/products/arduino-libraries/images/electronics/arduino/themes/ice-white-ltdc.jpg"
 ---
 
-tcMenu helps you build menus for embedded devices, from simple configuration screens to interfaces for monitoring and controlling your application. It supports Arduino, ESP32-IDF, Pico SDK, STM32Cube and mbed, with a choice of displays, inputs and remote interfaces. tcMenu is Apache-licensed, including for commercial use.
+tcMenu helps you build menus for embedded devices, from simple configuration screens to interfaces for monitoring and controlling your application. It supports Arduino, ESP32-IDF, Pico SDK, STM32Cube, Zephyr, and mbed, with a choice of displays, inputs and remote interfaces. tcMenu is Apache-licensed, including for commercial use.
 
 Design your menu in the [web-based tcMenu Designer](https://designer.thecoderscorner.com/), choose your board and hardware, and generate code for your project. For inspiration, explore the [Arduino examples](https://github.com/TcMenu/tcMenuLib/tree/main/examples).
 
@@ -21,8 +21,9 @@ ${blockClear("left")}
 
 ## Get started
 
-* [Start web based TcMenu Designer](https://designer.thecoderscorner.com/)
-* [Documentation for Web based TcMenu Designer](${relRef("tcmenu-designer.md")})
+* [Start web-based tcMenu Designer](https://designer.thecoderscorner.com/)
+* [Documentation for web-based tcMenu Designer](${relRef("tcmenu-designer.md")})
+* In your IDE, either install the tcMenu library in Arduino IDE or [Set Up CMake/PlatformIO](https://github.com/TcMenu/tcLibraryDev/)
 
 For professional assistance, [get help from the C++/Java/Flutter consultants who wrote tcMenu](https://www.thecoderscorner.com/support-services/consultancy/).
 
@@ -36,9 +37,9 @@ We've done our best to provide examples and starters for every board and API tha
 * [PicoSDK direct CMake examples](https://github.com/TcMenu/tcLibraryDev/tree/main/cmakeProject)
 * [STM32Cube direct CMake examples](https://github.com/TcMenu/stm32-examples)
 * [ESP32-IDF CMake with Arduino component](https://github.com/TcMenu/tcLibraryDev/tree/main/cmakeEsp32)
-* [Java examples and starer projects](https://github.com/TcMenu/tcmenu-examples-starters)
+* [Java examples and starter projects](https://github.com/TcMenu/tcmenu-examples-starters)
 
-## Using Tc menu library:
+## Using the tcMenu library
 
 * [Guide to working with Menu Item Types](${relRef("menu-item-types.md")})
 * [Code Generator and plugins guide](${relRef("code-generator-and-plugins-guide.md")}) 
@@ -70,11 +71,11 @@ For larger projects using vendor SDKs, CMake or PlatformIO see our [CMake and Pl
 
 * [DfRobot LCD shield driver](${relRef("dfrobot-input-display-plugin.md")})
 * [LiquidCrystal / hd44780 display driver](${relRef("liquidcrystalio-hd44780-renderer-plugin.md")})
-* [AdaFruit_GFX driver - ILI9341, ST7735, Nokia5110 etc](${relRef("adafruit_gfx-renderer-plugin.md")})
+* [Adafruit_GFX driver - ILI9341, ST7735, Nokia5110 etc](${relRef("adafruit_gfx-renderer-plugin.md")})
 * [U8g2 driver - for SSD1306, SH1106 etc](${relRef("u8g2-renderer-plugin.md")})
 * [SSD1306Ascii low memory driver - for SSD1306 on Uno](${relRef("ssd1306ascii-display-plugin.md")})
 * [TFT_eSPI driver with double buffering](${relRef("tft_espi-renderer-plugin.md")})
-* [AdaFruit_GFX CMake/PicoSDK/STM32Cube - OLED - LTDC, Framebuffer, SSD1306, SH1106](${relRef("adafruit_mbed-renderer-plugin.md")})
+* [Adafruit_GFX CMake/PicoSDK/STM32Cube - OLED - LTDC, Framebuffer, SSD1306, SH1106](${relRef("adafruit_mbed-renderer-plugin.md")})
 * [GxEPD2 driver - for Eink/EPD displays](${relRef("gx_epd-renderer-plugin.md")})
 * [Customising a display driver](${relRef("customise-menu-input-display-plugin.md")})
 
@@ -95,7 +96,7 @@ For larger projects using vendor SDKs, CMake or PlatformIO see our [CMake and Pl
 
 ## Remotely controlling your menu / IoT
 
-<img class="pull-left" src="/products/arduino-libraries/images/apps/embed-control/mainicon.png" width="120" alt="IoT control with embedCONTROL" > Our menu designer can build in IoT capabilities near automatically (on Ethernet2, UipEthernet (ENC28J60), ESP8266-WiFi, ESP32-WiFi, Bluetooth, and Serial). Allowing you to [remotely monitor and control your device using Embed Control](https://www.thecoderscorner.com/products/apps/embed-control/) with minimal effort.
+<img class="pull-left" src="/products/arduino-libraries/images/apps/embed-control/mainicon.png" width="120" alt="IoT control with embedCONTROL" > Our menu designer can build in IoT capabilities near automatically (on Ethernet2, UipEthernet (ENC28J60), ESP8266-WiFi, ESP32-WiFi, Bluetooth, and Serial), allowing you to [remotely monitor and control your device using embedCONTROL](https://www.thecoderscorner.com/products/apps/embed-control/) with minimal effort.
 
 However, to write your own remote monitoring, use our [Java Remote API](${relRef("tcmenu-java-api-to-arduino-remote-control.md")}), [TypeScript/JavaScript API](https://github.com/TcMenu/embedcontrolJS), [C#/DotNet API](https://github.com/TcMenu/tcmenu-dotnet-sdk), or the [Python API](https://github.com/TcMenu/tcmenu-python-api). Coming soon is a Dart API.
 
@@ -118,10 +119,10 @@ ${blockClear("left")}
 
 ## Creating / building / modifying plugins
 
-* [Creating plugins for use with TcMenu](https://github.com/TcMenu/tcMenu/tree/main/xmlPlugins)
+* [Creating plugins for use with tcMenu](https://github.com/TcMenu/tcMenu/tree/main/xmlPlugins)
 
 ## Archived documentation
 
-* [TcMenu - Getting started, including video & slides](${relRef("tcmenu-overview-quick-start.md")})
-* [Creating and generating menus using the CLI](${relRef("tcmenu-cli-workflow.md")})
+* [DEPRECATED tcMenu - Desktop Designer](${relRef("tcmenu-overview-quick-start.md")})
+* [DEPRECATED Creating and generating menus using the CLI](${relRef("tcmenu-cli-workflow.md")})
 * [Major code level differences between library versions](${relRef("major-differences-between-library-versions.md")})
