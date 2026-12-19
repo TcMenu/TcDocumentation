@@ -44,11 +44,11 @@ You need to extend from a class of type `KeyboardListener` in order to get key p
 
     class MyKeyboardListener : public KeyboardListener {
     public:
-        void onKeyPressed(char key, bool held) {
+        void keyPressed(char key, bool held) override {
             // do something when pressed
         }
     
-        void onKeyReleased(char key) {
+        void keyReleased(char key) override {
             // do something when released    
         }
     } myListener;

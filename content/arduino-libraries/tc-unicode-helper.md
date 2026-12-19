@@ -17,11 +17,11 @@ From a user perspective, the library is very easy to use, just create a unicode 
 
 ${blockClear("left")}
 
-## Why did we write TcUnicode?
+## Why did we write tcUnicodeHelper?
 
 Originally, we used the core of this code as part of the tcMenu project specifically for mbed boards, but deemed the format to be very useful, enough to make open to all libraries. It provides a very extensible Unicode format that works across many libraries and boards.
 
-## What does tcUnicode support?
+## What does tcUnicodeHelper support?
 
 There is support for the following:
 
@@ -33,7 +33,7 @@ There is support for the following:
 
 You can read more about how this [tcUnicode multi-library support](${relRef("text-pipelines-for-drawing.md")}) is handled here.
 
-If you just want to use tcUnicode without a particular graphics library "driver", the simply include as follows:
+If you just want to use tcUnicodeHelper without a particular graphics library "driver", then simply include as follows:
     
     #include <tcUnicodeHelper.h>
 
@@ -63,7 +63,7 @@ When using graphical device renderers with tcMenu, tcUnicode is available whenev
 
 As the code that gets included is inline, it should work as above.
 
-## How do I draw UTF-8 characters using TcUnicode?
+## How do I draw UTF-8 characters using tcUnicodeHelper?
 
 Then we set the font we want to use:    
 

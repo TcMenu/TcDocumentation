@@ -86,7 +86,7 @@ To log a text string with two extra values (the value can be anything supported 
 
 To log a text string with three extra values (the value can be anything supported by print):
 
-    serlogF3(level, "X, Y, Z = ", 10, 20, 30);
+    serlogF4(level, "X, Y, Z = ", 10, 20, 30);
 
 To log a text string with one hex printed int value
 
@@ -99,6 +99,10 @@ To log a text string with two hex printed int values
 To dump an array as a hex dump 
 
     serlogHexDump(level, "Hex dump", data, dataLen);
+
+There is also a variant for debug level:
+
+    serdebugHexDump("Hex dump", data, dataLen);
 
 ## Where does it log to?
 

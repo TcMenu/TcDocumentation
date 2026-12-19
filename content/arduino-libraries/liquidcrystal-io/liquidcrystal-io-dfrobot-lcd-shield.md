@@ -1,5 +1,5 @@
 +++
-title = "LiquidCystalIO with a DfRobot shield"
+title = "LiquidCrystalIO with a DfRobot shield"
 description = ""
 tags = "arduino, library"
 date = "2020-08-01"

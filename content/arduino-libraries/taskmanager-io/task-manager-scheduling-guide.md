@@ -38,7 +38,7 @@ For every scheduled task that we create, we provide a call back function that wi
 
 To schedule onTimer to be called once in the future - very similar to `setTimeout` in javascript:
 
-	uint8_t taskId = taskManager.schedule(onceMillis(millisFromNow), onTimer);
+	taskid_t taskId = taskManager.schedule(onceMillis(millisFromNow), onTimer);
 
 In new code prefer the `schedule` function using one of the following time helper functions:
 
@@ -53,12 +53,12 @@ However, you can still use the original schedule functions where the timerUnit w
 
 
     // timerUnit is one of enum TimerUnit TIME_MICROS, TIME_SECONDS, TIME_MILLIS
-	uint8_t taskId = taskManager.scheduleOnce(millisFromNow, onTimer, timerUnit);
-	uint8_t taskId = taskManager.scheduleFixedRate(millisInterval, onTimer, timerUnit);
+	taskid_t taskId = taskManager.scheduleOnce(millisFromNow, onTimer, timerUnit);
+	taskid_t taskId = taskManager.scheduleFixedRate(millisInterval, onTimer, timerUnit);
 
 To cancel a Task just pass in the taskId (return value) from a schedule call.
 
-    taskManager.cancelTask(uint8_t taskId);
+    taskManager.cancelTask(taskid_t taskId);
 
 ### Using C11 lambda functions when scheduling
 
@@ -96,8 +96,8 @@ Should you wish to provide an instance of a class for scheduling then you extend
 
 ### Scheduling for immediate execution on task manager
 
-    taskManager.execute(function, [deleteWhenDone=false]);
-    taskManager.execute(executable, [deleteWhenDone=false]);
+    taskManager.execute(function);
+    taskManager.execute(executable, deleteWhenDone = false);
 
 ### Scheduling a function that has parameters
 

@@ -5,14 +5,14 @@ tags = "arduino, digital-io, library"
 type = "blog"
 date = "2020-11-28"
 author =  "dave"
-githublink = "https://github.com/TcMenu/SimpleCollections"
-referenceDocs = "/simple-collections/html/index.html"
+githublink = "https://github.com/TcMenu/TaskManagerIO"
+referenceDocs = "/taskmanagerio/html/index.html"
 banner = "/images/electronics/arduino/power/io-abstraction-encoder-pcf8574-thumb.jpg"
 toc_needed = true
 weight = 2
 +++
 
-IoAbstraction contains a very simple collection that is relatively lightweight and works on a wide range of boards. It is a btree list that provides ordering and list storage. It works on anything from Arduino Uno upwards!
+TaskManagerIO contains a very simple collection that is relatively lightweight and works on a wide range of boards. It is a btree list that provides ordering and list storage. It works on anything from Arduino Uno upwards!
 
 It's memory usage is very configurable, and the way it resizes arrays is also configurable too. You can set the initial size if you know how many items to expect, and do not wish for it to resize, or you can rely on platform defaults, for more general purpose cases. It is a hybrid collection that uses templates only as a shim, to reduce FLASH memory usage to the minimum possible. 
 
@@ -24,7 +24,7 @@ Notes for advanced users:
 * Given the above, you can override the key lookup function that is used to get the key if using pointer de-referencing doesn't work for your case, see the second constructor in the reference documentation. 
 * You should note that this collection is not thread safe, it can be used in as many tasks as you like without locking, but locking is needed when another thread or core is used.
 
-[Reference guide to btree list](${refdocs("/ioabstraction/html/class_btree_list.html")})
+[Reference guide to btree list](${refdocs("/taskmanagerio/html/class_btree_list.html")})
 
 ## Creating the list and type to be stored
 
@@ -53,14 +53,14 @@ Now we implment the class to be stored in the list, it must implement at a minim
         
         // Required copy constructor
         ErrorCode(const ErrorCode& otherCode) {
-            num = other.num;
-            strncpy(text, other.text, sizeof(text));
+            num = otherCode.num;
+            strncpy(text, otherCode.text, sizeof(text));
         }
         
         // This is to allow us to create instances with fields set to values 
         ErrorCode(int error, const char* name) {
             num = error;
-            text = name;
+            strncpy(text, name, sizeof(text));
         }
         
         // Required getKey method, must return the key type
@@ -97,4 +97,4 @@ To find the nearest index to a given key, not the exact key:
 
     bsize_t nearestIndex = myList.nearestLocation(1000);
 
-[Go back to the IoAbstraction page](${relRef("io-abstraction.md")})
+[Go back to the TaskManagerIO page](${relRef("taskmanager-io.md")})

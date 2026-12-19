@@ -37,8 +37,8 @@ To find your i2c device address [use this i2c address scanner](https://playgroun
 
 If you want to use the LED control function of the device, there is an additional output type, it is `LED_CURRENT_OUTPUT`. You can enable the LED mode two ways.
 
-1. on the device abstraction call `ioAW9523.pinMode(pin, LED_CURRENT_OUTPUT);`
-2. create the analog abstraction as per the example, and initialise the pin as PWM `analogAw9523.initPin(pin, DIR_PWM);`
+1. on the device abstraction call `ioMpr121.pinMode(pin, LED_CURRENT_OUTPUT);`
+2. create the analog abstraction as per the example, and initialise the pin as PWM `analogMpr121.initPin(pin, DIR_PWM);`
 
 See the reference docs linked above or example for more information.
 

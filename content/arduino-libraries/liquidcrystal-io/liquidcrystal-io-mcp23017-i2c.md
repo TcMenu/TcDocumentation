@@ -1,5 +1,5 @@
 +++
-title = "LiquidCystalIO with MCP32017 I2C or any other arrangement"
+title = "LiquidCrystalIO with MCP23017 I2C or any other arrangement"
 description = ""
 tags = "arduino, library, display-driver"
 date = "2020-08-02"

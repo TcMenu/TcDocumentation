@@ -32,9 +32,9 @@ Step 2 in the setup method register additional devices. You can add up to 7 more
     void setup() {
         Wire.begin();
         // add an 8574 expander on address 0x20 allocating 10 pins (IE from 100-109)
-        multiIo.addExpander(ioFrom8574(0x20), 10);
+        multiIo.addIoExpander(ioFrom8574(0x20), 10);
         // and the next follows sequentially with another 10 pins, from 110-119,
-        multiIo.addExpander(ioFrom8574(0x20), 10);
+        multiIo.addIoExpander(ioFrom8574(0x20), 10);
 
         // other setup tasks..    
     }

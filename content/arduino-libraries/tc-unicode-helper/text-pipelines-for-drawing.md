@@ -1,5 +1,5 @@
 +++
-title = "Text pipelines for drawing with tcUnicode"
+title = "Text pipelines for drawing with tcUnicodeHelper"
 description = ""
 tags = "arduino, display-driver, embedded-menu, library"
 type = "blog"
@@ -12,7 +12,7 @@ weight = 99
 toc_needed = true
 +++
 
-TcUnicodeHelper uses a text pipeline to draw onto the display. Text pipelines are how it supports so many library options, it is an interface that must be implemented in order for tcUnicode to be able to draw onto a device. It has the minimum set of functions for drawing text.
+TcUnicodeHelper uses a text pipeline to draw onto the display. Text pipelines are how it supports so many library options, it is an interface that must be implemented in order for tcUnicodeHelper to be able to draw onto a device. It has the minimum set of functions for drawing text.
 
     class TextPlotPipeline {
     public:

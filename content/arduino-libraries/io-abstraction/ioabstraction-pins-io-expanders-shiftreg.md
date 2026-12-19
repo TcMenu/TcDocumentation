@@ -51,19 +51,19 @@ It's up to you how and when you call `sync`; but using the sync is most optimal 
 
     ioDevice.digitalWrite(pinWrite, newValue);
     ioDevice.sync();
-    value = ioDevice.digitalRead(ioExpander, pinRead)
+    value = ioDevice.digitalRead(pinRead);
     
 If you're only doing one operation, you can use the shorthand read and write functions with an 'S' at the end, these automatically sync the device as appropriate. However, if you're doing many operations over serial they are much less efficient.
 
-    ioDevice.digitalWriteS(ioExpander, pinWrite, newValue);
-    value = ioDevice.digitalReadS(ioExpander, pinRead)
+    ioDevice.digitalWriteS(pinWrite, newValue);
+    value = ioDevice.digitalReadS(pinRead);
 
 ### Reading from and writing to ports
 
 It is also possible to read from and write to ports, 8 bits at a time. For some tasks this can be much easier than writing one bit at a time. On I2C expanders and shift registers there's no risk using ports whatsoever. However, with the Arduino pin abstraction, be careful to understand what other functions you may interfere with on that port. *At the moment mbed does not support this option.*
 
-    void ioDevice.digitalWritePortS(uint8_t pinOnPort, uint8_t portVal);
-    uint8_t ioDevice.digitalReadPortS(uint8_t pinOnPort, uint8_t portVal)
+    ioDevice.writePortS(pinOnPort, portVal);
+    value = ioDevice.readPortS(pinOnPort);
 
 ## Creating an Io Abstraction
 

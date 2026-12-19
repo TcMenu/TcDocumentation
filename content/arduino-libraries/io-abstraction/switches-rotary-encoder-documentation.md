@@ -63,18 +63,18 @@ Firstly, lets look at `addSwitch`, this allows us to add a function to be called
 
     // then in setup to add a button that doesn't repeat
     // in this case you get one extra call back when held down
-    void addSwitch(buttonPin, onPressed);
+    switches.addSwitch(buttonPin, onPressed);
     
     // or a repeating button simply add the extra parameter
     // in this case you are repeatedly called back when held
     // invertedLogic allows you to invert the pull-up/down behaviour
-    void addSwitch(buttonPin, onPressed, repeatInterval, invertedLogic);
+    switches.addSwitch(buttonPin, onPressed, repeatInterval, invertedLogic);
 
 You can also register to receive onRelease callbacks, it uses the same listener callback function signature as above. If `addSwitch` has not previously been called, then the pin is initialised first:
 
     // and if you want to be notified when the button is released..
     // the callback is exactly the same signature as for onPressed.
-    void onRelease(buttonPin, onReleased);
+    switches.onRelease(buttonPin, onReleased);
 
 Where:
 
@@ -191,12 +191,12 @@ The first call purely initialises the encoder, we then need to change the range 
 
 `Rollover` means that encoder runs in an infinite circle (or wrap around), when the maximum is reached go back to the minimum, and when the minimum is reached, go back to the maximum. The step parameter is discussed later in the section along with acceleration.
      	
-     	void changeEncoderPrecision(uint16_t maximumValue, uint16_t currentValue, 
+     	switches.changeEncoderPrecision(maximumValue, currentValue, 
                                     bool rollOver = false, int step = 1);
 
 For all joysticks analog and digital, the scroll direction is often different to the direction for setting values. IE when you are scrolling through menu items and choices, the offset usually increases as you move downward, but this is not the way most people are used to editing values, where they would expect up to increase the value. All encoders support this property, but only joystick based encoders change direction. Further, you can also choose to make the intention direction only (-1 down, 1 up).
 
-    setUserIntention(EncoderUserIntention intention);
+    switches.getEncoder()->setUserIntention(EncoderUserIntention intention);
 
 Where intention is one of: `CHANGE_VALUE`, `SCROLL_THROUGH_ITEMS`, `DIRECTION_ONLY`
 
@@ -244,7 +244,7 @@ You can only initialise encoder 0 (first encoder) using `setupRotaryEncoderWithI
 To add additional rotary encoders:
 
     HardwareRotaryEncoder* extraEncoder = new HardwareRotaryEncoder(extraPinA, extraPinB, onExtraValueChange);
-    switches.setRotaryEncoder(slot, extraEncoder);
+    switches.setEncoder(slot, extraEncoder);
 
 Where:
 

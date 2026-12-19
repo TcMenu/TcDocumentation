@@ -36,8 +36,11 @@ From the add dialog choose the "Large numeric value" option. The form will look 
 
 There are two ways to acquire and set the values of a large number item, either as a `LargeFixedNumber` object that represents the whole and fraction components as 32 bit integers along with a negative flag, or a `float` single precision floating-point number.
 
-    // Call this method on the menu item to get the underlying number storage
-    LargeFixedNumber* getLargeNumber()
+To get the underlying number storage from a menu item:
+
+    LargeFixedNumber* largeNum = menuItem.getLargeNumber();
+
+Once you have the `LargeFixedNumber` pointer, you can call the following methods on it:
 
     // To get or set the value using float
     float getAsFloat()
@@ -48,6 +51,8 @@ There are two ways to acquire and set the values of a large number item, either 
     uint32_t getFraction()
     bool isNegative()
     void setValue(uint32_t whole, uint32_t fraction, bool negative)
+
+For example, to get the value as a float: `float f = menuItem.getLargeNumber()->getAsFloat();`
 
 ## Create a large number menu item
 

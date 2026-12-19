@@ -1,5 +1,5 @@
 +++
-title = "LiquidCystalIO with PicoSDK/mbed/NativeCpp over i2c or pins"
+title = "LiquidCrystalIO with PicoSDK/mbed/NativeCpp over i2c or pins"
 description = ""
 tags = "arduino, library, display-driver"
 date = "2020-08-02"

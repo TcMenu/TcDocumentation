@@ -1,5 +1,5 @@
 +++
-title = "LiquidCystalIO with PCF8574 i2c backpack"
+title = "LiquidCrystalIO with PCF8574 i2c backpack"
 description = ""
 tags = "arduino, library, display-driver"
 date = "2020-08-03"

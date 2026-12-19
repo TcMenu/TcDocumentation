@@ -149,7 +149,7 @@ Menu item types that you can generate
 * [Working with scroll choice items - ScrollChoiceMenuItem](${relRef("scrollchoice-menu-item.md")})
 * [Working with boolean values - BooleanMenuItems](${relRef("boolean-menu-item.md")})
 * [Working with sub menus - SubMenuItems](${relRef("sub-menu-item.md")})
-* [Working with lists of data - RuntimeListMenuItem](${relRef("list-menu-item.md")})
+* [Working with lists of data - ListRuntimeMenuItem](${relRef("list-menu-item.md")})
 * [Working with text, date, time and IP address items - EditableMultiPartMenuItem](${relRef("editabletext-menu-item.md")})
 * [Working with RGB color choices - Rgb32MenuItem](${relRef("rgb32-menu-item.md")})
 

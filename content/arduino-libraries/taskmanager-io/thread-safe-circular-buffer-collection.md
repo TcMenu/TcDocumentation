@@ -6,8 +6,8 @@ type = "blog"
 date = "2020-11-28"
 author =  "dave"
 menu = "simple-collections"
-githublink = "https://github.com/TcMenu/SimpleCollections"
-referenceDocs = "/simple-collections/html/index.html"
+githublink = "https://github.com/TcMenu/TaskManagerIO"
+referenceDocs = "/taskmanagerio/html/index.html"
 banner = "/images/electronics/arduino/power/io-abstraction-encoder-pcf8574-thumb.jpg"
 weight = 2
 +++
