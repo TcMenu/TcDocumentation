@@ -32,6 +32,22 @@ The only RGB specific option is alpha, if this color needs an alpha channel tick
 
 ## Working with color items in code
 
+To create an RGB item using menu builder:
+
+    TcMenuBuilder& menuBuilder;
+    menuBuilder.rgb32Item(MENU_ID, "ItemName", ROM_SAVE_LOC, alphaInclude, NoMenuFlags, 
+            RgbColor32(0, 0, 0), callbackFunction);
+
+The above creates an RGB item and sets the parameters as follows:
+
+- `ITEM_ID`: Unique identifier for the menu item (integer 1..50000)
+- `ItemName`: Display name of the menu item
+- `ROM_SAVE_LOC`: save location, use `ROM_SAVE` or `DONT_SAVE` with dynamic EEPROM, otherwise a number.
+- `alphaInclude`: Include alpha channel in color data
+- `NoMenuFlags`: Menu flags, use `NoMenuFlags` for no flags, or `MenuFlags().___` as appropriate
+- `RgbColor32`: The default color for the item
+- `callbackFunction`: a function to be called back on change
+
 To get and set color data as an `RgbColor32` we can do the following
 
     RgbColor32 color(255, 255, 255);
@@ -71,9 +87,3 @@ The structure of an RGB menu item in the EMF file is:
       }
     }
 
-## Creating Rgb items manually
-
-    const AnyMenuInfo minfoRGB = { "RGB", myId, myEeprom, 0, onRgbChanged };
-    Rgb32MenuItem menuRGB(&minfoRGB, RgbColor32(0, 0, 0), isAlphaIncluded, nextItemPtr, INFO_LOCATION_PGM);// or INFO_LOCATION_RAM
-
-You can see above an example of how to very simply create an RGB menu item manually in code without designer. See the reference docs for more information. 

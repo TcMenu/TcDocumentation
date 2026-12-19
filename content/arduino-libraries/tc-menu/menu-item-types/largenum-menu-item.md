@@ -49,6 +49,26 @@ There are two ways to acquire and set the values of a large number item, either 
     bool isNegative()
     void setValue(uint32_t whole, uint32_t fraction, bool negative)
 
+## Create a large number menu item
+
+Using menu builder - [more about menu builder here](${relRef("fluent-menu-builder-intro.md")}):
+
+    TcMenuBuilder& menuBuilder;
+    tcMenuBuilder.largeNumberItem(ITEM_ID, "Item Name", ROM_SAVE_LOC, 
+            LargeFixedNumber(totalDigits, fractionDigits, whole, fract, negative),
+            allowNegative, NoMenuFlags, callbackFunction);
+
+The above will create a large number menu item, the parameters are:
+
+- `ITEM_ID`: Unique identifier for the menu item (integer 1..50000)
+- `ItemName`: Display name of the menu item
+- `ROM_SAVE_LOC`: save location, use `ROM_SAVE` or `DONT_SAVE` with dynamic EEPROM, otherwise a number.
+- `largeFixedNumber`: contains the initial value and number of digits. Here we set the 
+- `allowNegative`: whether the menu item allows negative values
+- `NoMenuFlags`: Menu flags, use `NoMenuFlags` for no flags, or `MenuFlags().___` as appropriate
+- `callbackFunction`: Either a callback function or nullptr.
+
+
 ## Creating a large number menu item from the CLI
 
 To create a large number menu item [from the CLI](${relRef("tcmenu-cli-workflow.md")}) here is a template command (options in square brackets are optional):
@@ -74,13 +94,3 @@ The structure of a large number menu item in the EMF file is:
         "staticDataInRAM": false
       }
     }
-
-## Manually creating an instance of LargeNumber item
-
-    [const PROGMEM] AnyMenuInfo minfoSettingsLargeNum = { "LargeNum", myId, myEEPROMLocation, 0, NO_CALLBACK };
-    EditableLargeNumberMenuItem menuSettingsLargeNum(&minfoSettingsLargeNum, LargeFixedNumber(8, 3, 100U, 500U, false),
-                                                     allowNegative, nextMenuPtr, [bool isInfoProgmem=true]);
-
-Above we create a large number item that accepts positive and negative numbers, it is based on an INFO block and this really simplifies creation, most requests pass through to `largeNumItemRenderFn`. The menu item name will be "LargeNum" and its menu changed callback is `NO_CALLBACK`, you could instead define a callback. Change `myId` to the desired ID and `myEepromLocation` to a suitable storage location or 0xFFFF.
-
-The total number of digits and decimal places, and using the other constructor the negative flag are set here too.

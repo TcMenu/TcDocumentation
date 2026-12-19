@@ -34,6 +34,20 @@ For action items there are no special fields over and above the ones for all men
 
 There are no specific functions for action items.
 
+## Creating an action item 
+
+Using menu builder - [more about menu builder here](${relRef("fluent-menu-builder-intro.md")}):
+
+    TcMenuBuilder& menuBuilder;
+    menuBuilder.actionItem(MENU_ID, "Add", NoMenuFlags, callbackFunction);
+
+The above will create an action menu item, the parameters are:
+
+* `MENU_ID`: The unique ID for the menu item.
+* `ItemName`: The name of the menu item.
+* `NoMenuFlags`: Menu flags, use `NoMenuFlags` for no flags, or `MenuFlags().___` as appropriate.
+* `callbackFunction`: Either a callback function or nullptr.
+
 ## Creating an action menu item from the CLI
 
 To create an action menu item [from the CLI](${relRef("tcmenu-cli-workflow.md")}) here is a template command (options in square brackets are optional):
@@ -57,12 +71,3 @@ The structure of an action menu item in the EMF file is:
       }
     }
 
-## Creating an action menu item manually
-
-In nearly all cases it's better to create items using the designer. However, this is how you create an additional action item manually should it be required. You can drop the `const` and `PROGMEM` from the INFO structure if you choose to create in RAM (isInProgmem parameter set to false). Even for RAM items never change the ID after adding to `menuMgr`.
-
-    [const] ActionMenuInfo minfoActionItem [PROGMEM] = { "Action Item", myId, 0xFFFF,
-                                             0, myCallback };
-    ActionMenuItem menuActionItem(&minfoActionItem, &nextMenuItem, [bool isInProgmem = true]);
-
-Above we create an action item along with it's associated info structure. `myId` should be replaced with the unique ID for the item, myCallback will be called when the item is selected.

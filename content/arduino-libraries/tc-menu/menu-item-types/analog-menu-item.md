@@ -102,6 +102,7 @@ Although the above helpers make it easier to work with, you can also get and cha
 
 Using menu builder - [more about menu builder here](${relRef("fluent-menu-builder-intro.md")}):
 
+        TcMenuBuilder& menuBuilder;
         tcMenuBuilder.analogBuilder(ITEM_ID, "ItemName", ROM_SAVE_LOC, NoMenuFlags, defVal)
             .offset(offs).divisor(div).maxValue(maxVal).unit("%")
             .endItem()

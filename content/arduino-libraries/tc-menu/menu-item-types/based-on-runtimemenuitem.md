@@ -72,7 +72,7 @@ Where:
 | RENDERFN_NAME             | Copy the name of the item at row into buffer provided                 |
 | RENDERFN_EEPROM_POS       | Return the eeprom position for storage or -1                          |
 | RENDERFN_INVOKE           | Invoke the action callback if there is one                            |
-| RENDERFN_ACTIVATE         | From 3.1 on lists only, indicates a list index has become active      |
+| RENDERFN_ACTIVATE         | From 3.1 onward lists only, indicates a list index has become active  |
 | RENDERFN_SET_VALUE *      | Set the value at index row to the buffer from an encoder (zero based) |
 | RENDERFN_SET_TEXT_VALUE * | Set the value at index row to the buffer from its character value     |
 | RENDERFN_GETRANGE *       | Get the zero based range of values at index row                       |

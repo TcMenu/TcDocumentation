@@ -17,6 +17,8 @@ The main difference is that the fluent API works at runtime, meaning that menu i
 
 We envisage that most people on 32-bit boards and regular sized menus will prefer this API, over the original static allocation. If you choose to use the fluent API, it is probably best to also use dynamic EEPROM support, which is described next.
 
+See the [menu builder reference docs](${refdocs("/tcmenu/html/class_tc_menu_builder.html")})) for the complete API.
+
 ## Dynamic EEPROM storage
 
 Dynamic EEPROM storage goes along with the above change, it allows you just ensure the ROM is big enough to store all menu items and then allow the `load` and `save` methods work out where things will reside. You simply set EEPROM location to either `SAVE_TO_ROM` or `DONT_SAVE` and then let the dynamic utility allocate space in the ROM. This has pros and cons, and they are discussed at the link below.
@@ -36,9 +38,9 @@ Generally speaking, you can create a menu builder on the stack locally, and then
 
 Nearly all methods in the builder return the builder, so you can chain calls together if you prefer that style. This is the style that TcMenu Designer chooses when it outputs fluent code.
 
-When you start, you are appending menus at whatever level the builder starts with, this is the constructor parameter. In most cases this will be `ROOT`.
+When you start, you are appending menus at whatever level the builder starts with, this is the constructor parameter. During initialization this will be the `ROOT` menu item, but during runtime construct a builder object on the stack from whatever root menu item you wish to add items from.
 
-To enable dynamic EPPROM saving simply set this before doing anything else with the builder:
+To enable dynamic EEPROM saving simply set this before doing anything else with the builder and before the menu system has finished initializing:
 
 ```
     builder.usingDynamicEEPROMStorage();

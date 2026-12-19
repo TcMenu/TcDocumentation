@@ -62,15 +62,13 @@ TcMenu can handle many menu item data types with each one extending MenuItem, so
 
 On the designer you edit these parameters by selecting the menu item from the tree, the properties area will show something similar to below:
 
-<figure><img src="/products/arduino-libraries/images/electronics/arduino/tcMenu/generatorui-edit-corefields.png" alt="screenshot of core properties for menu item" /><figcaption>Core fields in the property editor</figcaption></figure>
+<figure><img src="/products/arduino-libraries/images/electronics/arduino/tcMenu/generatorui-edit-corefields.jpg" alt="screenshot of core properties for menu item" /><figcaption>Core fields in the property editor</figcaption></figure>
 
 ### Callback function for changes
 
-When an item changes, the manager can call you back to let your code take appropriate action, if you provide a function name in the designer, it will be generated in your sketch only if it doesn't already exist.
+When an item changes, the manager can call you back to let your code take appropriate action, if you provide a function name in the designer, it will be generated in your sketch only if it doesn't already exist. When no callback is required simply leave the field blank.
 
-When no callback is required you either leave the field blank, or set it to `NoCallback`. Either of these indicate there is no callback for this item.
-
-This is a simple example showing how we would control a PWM channel based on the value of a menu Item. In this example we have an `AnalogMenuItem` called `menuExample`, that has the same range of values as the PWM channel.
+This is a simple example showing how we would control a PWM channel based on the value of a menu Item. In this example we have an `AnalogMenuItem` called `menuExample`, that has the same range of values as the PWM channel. The notification callback field would be populated with `onExampleChanged`.
 
     void CALLBACK_FUNCTION onExampleChanged(int id) {
         analogWrite(somePwmPin, menuExample.getCurrentValue()); 
@@ -80,13 +78,13 @@ For advanced users you can click the "edit" button shown to the right of the cal
 
 <figure><img src="/products/arduino-libraries/images/electronics/arduino/tcMenu/callback-function-dialog.png" alt="Advanced editing of the callback function parameter" /><figcaption>Advanced callback parameter editor</figcaption></figure>
 
-* No callback defined - you don't want any callback for this item
-* Function callback with implementation - you want a regular function callback, and you want designer to create the method in the INO file.
-* Function callback definition only - you want to implement a regular callback in a file other than the project main / INO sketch, this automatically prepends an "@" to the beginning of the callback such as `@myCallback`. Doing this will result in `myCallback` being declared but not implemented. An example implementation will be provided in the "Code definition if needed", and you should put this into a CPP file somewhere. 
-* Runtime renderFn override implementation - you want to be able to override the behaviour of a text or other supported runtime menu type. This is documented more in the runtime menu item section. This will create the callback function in the project INO file.
-* Runtime renderFn override definition only - as above, but you want to define the function yourself elsewhere. An example implementation will be provided in the "Code definition if needed", and you should put this into a CPP file somewhere.
+* **No callback defined** - you don't want any callback for this item
+* **Function callback with implementation** - you want a regular function callback, and you want designer to create the method in the INO file.
+* **Function callback definition only** - you want to implement a regular callback in a file other than the project main / INO sketch, this automatically prepends an "@" to the beginning of the callback such as `@myCallback`. Doing this will result in `myCallback` being declared but not implemented. An example implementation will be provided in the "Code definition if needed", and you should put this into a CPP file somewhere.
+* **Runtime renderFn override implementation** - you want to be able to override the behaviour of a text or other supported runtime menu type. This is documented more in the runtime menu item section. This will create the callback function in the project INO file.
+* **Runtime renderFn override definition only** - as above, but you want to define the function yourself elsewhere. An example implementation will be provided in the "Code definition if needed", and you should put this into a CPP file somewhere.
 
-NOTE about definition only mode: You will then need to implement the function somewhere yourself or there will be a linker error.
+NOTE about *definition only mode*: You will then need to implement the function somewhere yourself or there will be a linker error.
 
 ## Important methods available on all menu items
 

@@ -33,6 +33,24 @@ You can get the first child of this submenu as follows, remember from the all me
 
     MenuItem* getChild();
 
+## Creating a submenu structure
+
+Using menu builder - [more about menu builder here](${relRef("fluent-menu-builder-intro.md")}):
+
+Notes: Be aware that by default menu structures should not exceed 4 levels deep (including Root). This can be increased, see the `MAX_MENU_DEPTH` and `NAV_ITEM_ARRAY_SIZE` in the main [library and platform setup](${relRef("arduino-libraries.md")}). Once you call `subMenu(..)` on the builder, you're actually putting items into that submenu, and you continue in that submenu until calling `endSub()`.
+
+        TcMenuBuilder& menuBuilder;
+        menuBuilder.subMenu(MENU_ID, "ItemName", NoMenuFlags, callbackFunction)
+            // items within submenu go here.
+            .endSub();
+
+The above will create and populate a submenu, the parameters are:
+
+- `MENU_ID` - The ID of the submenu item.
+- `ItemName` - The name of the submenu item.
+- `NoMenuFlags` - The menu flags for the submenu item. Either `NoMenuFlags` or `MenuFlags().___`.
+- `callbackFunction` - The callback function for the submenu item (rarely used).
+
 ## Creating a submenu item from the CLI
 
 Submenu items are slightly different to other items in the EMF file. They must appear BEFORE the first reference to them. To create a submenu item [from the CLI](${relRef("tcmenu-cli-workflow.md")}) here is a template command (options in square brackets are optional):
@@ -57,17 +75,3 @@ The structure of a submenu item in the EMF file is as follows, but don't forget 
       }
     }
     
-## Creating a SubMenuItem manually
-
-We strongly recommend that you add submenus using the designer, they are quite complex to create manually. Should you need to create one manually, this is the procedure. First, you must create a back item and that must be the first child item in the sub menu, then you create the submenu itself:
-
-    const PROGMEM SubMenuInfo minfoExtras = { "Extras", subId, subEEPROMLocation, 0, NO_CALLBACK };
-    BackMenuItem menuBackExtras(&minfoExtras, nextChildItemPtr, INFO_LOCATION_PGM);
-    SubMenuItem menuExtras(&minfoExtras, firstChildItemPtr, nextItemPtr, [bool isInfoProgmem=true]);
-
-
-At this point `menuSubBackItem` is the first child of the new submenu, and you would add `menuSubItem` at an appropriate point in your menu structure. You can also use a custom rendering function instead of `RENDERING_CALLBACK_NAME_INVOKE` should you need to manage the name in a custom way.
-
-## Increasing menu depth
-
-Some parts of the code base do not use regular function based recursion, instead they use an internal queue. To save memory on the device this is limited to 4 items in depth. However, you can redefine `MAX_MENU_DEPTH` to any value at the cost of a little memory.

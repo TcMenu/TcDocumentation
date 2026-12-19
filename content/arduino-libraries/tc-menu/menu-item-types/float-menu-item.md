@@ -41,6 +41,24 @@ To check how many decimal places the value should format to:
 
     int places = menuItem.getDecimalPlaces();
 
+## Creating a float menu item
+
+Using menu builder - [more about menu builder here](${relRef("fluent-menu-builder-intro.md")}):
+
+    TcMenuBuilder& menuBuilder;
+    menuBuilder.floatItem(MENU_ID, "Item Name", ROM_SAVE_LOC, decPlaces, NoMenuFlags, defVal, callbackFunction);
+
+The above will create a floating point menu item, the parameters are:
+
+- `ITEM_ID`: Unique identifier for the menu item (integer 1..50000)
+- `ItemName`: Display name of the menu item
+- `ROM_SAVE_LOC`: save location, use `ROM_SAVE` or `DONT_SAVE` with dynamic EEPROM, otherwise a number.
+- `decPlaces`: The number of decimal places to format the value to
+- `NoMenuFlags`: Menu flags, use `NoMenuFlags` for no flags, or `MenuFlags().___` as appropriate
+- `defVal`: The default value of the menu item
+- `callbackFunction`: a function to be called back on change
+
+
 ## Creating a float menu item from the CLI
 
 To create a float menu item [from the CLI](${relRef("tcmenu-cli-workflow.md")}) here is a template command (options in square brackets are optional):
@@ -65,11 +83,4 @@ The structure of a float menu item in the EMF file is:
       }
     }
 
-## Creating a float menu item manually
 
-In nearly all cases it's better to create items using the designer. However, this is how you create an additional float item manually should it be required.
-
-    [const PROGMEM] FloatMenuInfo minfoFloatItem = { "Float Item", myId, 0xFFFF, decPlaces, NO_CALLBACK };
-    FloatMenuItem menuFloatItem(&minfoFloatItem, &nextMenuItem, [bool isInfoProgmem=true]);
-
-Above we create a float item along with it's associated info structure. `myId` should be replaced with the unique ID for the item, `NO_CALLBACK` signifies there is no callback. `decPlaces` refers to how many decimal places this menu item should display.

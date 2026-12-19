@@ -1,5 +1,5 @@
 ---
-title: "TcMenu - IoT ready menu designer and library for Arduino and mbed"
+title: "tcMenu - Embedded menu designer and library"
 description: ""
 date: "2017-10-11"
 author:  "system"
@@ -11,19 +11,22 @@ banner: "/products/arduino-libraries/images/front/tcMenu-banner.png"
 titleimg: "/products/arduino-libraries/images/electronics/arduino/themes/ice-white-ltdc.jpg"
 ---
 
-TcMenu is a modular, IoT ready multi level menu library for Arduino, ESP32-IDF, Pico-SDK, STM32Cube and mbed platforms supporting many input, display and IoT / remote interfaces. It makes presenting configuration, status and operational information much easier. Apache licensed and therefore safe for commercial use.
+tcMenu helps you build menus for embedded devices, from simple configuration screens to interfaces for monitoring and controlling your application. It supports Arduino, ESP32-IDF, Pico SDK, STM32Cube and mbed, with a choice of displays, inputs and remote interfaces. tcMenu is Apache-licensed, including for commercial use.
 
-Start by [working out what information and state is to be represented](${relRef("menu-item-types.md")}) in the [Designer UI](https://designer.thecoderscorner.com). Take inspiration from the [Arduino menu examples](https://github.com/TcMenu/tcMenuLib/tree/main/examples). Then, run [Code Generator](${relRef("code-generator-and-plugins-guide.md")}) which outputs code for the selected board ready for use in an IDE.
+Design your menu in the [web-based tcMenu Designer](https://designer.thecoderscorner.com/), choose your board and hardware, and generate code for your project. For inspiration, explore the [Arduino examples](https://github.com/TcMenu/tcMenuLib/tree/main/examples).
+
+**New to tcMenu?** Start with the [Designer documentation](${relRef("tcmenu-designer.md")}). **Already using it?** Browse the guides below or the [API reference](/tcmenu/html/index.html).
 
 ${blockClear("left")}
 
-## Building Embedded Menus for Arduino
+## Get started
 
-Web based menu designer:
+* [Start web based TcMenu Designer](https://designer.thecoderscorner.com/)
+* [Documentation for Web based TcMenu Designer](${relRef("tcmenu-designer.md")})
 
-* [Start web based TcMenu Turbo designer](https://designer.thecoderscorner.com/)
-* [Documentation for Web based TcMenu Turbo](${relRef("tcmenu-designer.md")})
-* [Get help from the C++/Java/Flutter consultants who wrote tcMenu](https://www.thecoderscorner.com/support-services/consultancy/)
+For professional assistance, [get help from the C++/Java/Flutter consultants who wrote tcMenu](https://www.thecoderscorner.com/support-services/consultancy/).
+
+For questions and community support, visit the [tcMenu GitHub Discussions](https://github.com/TcMenu/tcMenu/discussions), which the tcMenu team monitors.
 
 ## Example embedded menu projects
 
@@ -48,9 +51,11 @@ We've done our best to provide examples and starters for every board and API tha
 
 ## Menu library for vendor environments using CMake (non Arduino)
 
-You can use STM32Cube, PicoSDK, and mbed without requiring the Arduino framework at all. We have example menu projects that build directly against STM32Cube and PicoSDK with highly impressive performance. Our direct support generally works via CMake using vendor-provided best practice.
+You can use STM32Cube, PicoSDK, ESP32-IDF, Zephyr West, and mbed without requiring the Arduino framework at all. We have example menu projects that build directly against each of those libraries with highly impressive performance. Our direct support generally works via CMake using vendor-provided best practice.
 
-See the examples section further up as it has links to the repositories for STM32Cube, PicoSDK, and ESP32-IDF.  
+[The library and platform integration page](${relRef("arduino-libraries.md")}) provides details of supported platforms, how they are implemented, and lists the boards and hardware we use to test with.  
+
+For larger projects using vendor SDKs, CMake or PlatformIO see our [CMake and PlatformIO starter repo](https://github.com/TcMenu/tcLibraryDev) (there are starter projects for most platforms).  
 
 ## Working with displays
 

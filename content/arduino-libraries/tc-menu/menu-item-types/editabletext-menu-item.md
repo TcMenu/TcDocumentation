@@ -26,12 +26,13 @@ An item that represents a complex data type that needs to be edited a part at a 
 
 Table showing what `getMenuType()` returns for each class type
 
-| Class type               | MenuType Enumeration   |
-| ------------------------ | ---------------------- |
-| TextMenuItem             | MENUTYPE_TEXT_VALUE    |
-| IpAddressMenuItem        | MENUTYPE_IPADDRESS     |
-| TimeFormattedMenuItem    | MENUTYPE_TIME          |
-| DateFormattedMenuItem    | MENUTYPE_DATE          |
+| Class type            | Purpose        | MenuType Enumeration | Edit Item Type                                                     |
+|-----------------------|----------------|----------------------|--------------------------------------------------------------------|
+| TextMenuItem          | Text / General | MENUTYPE_TEXT_VALUE  | PLAIN_TEXT                                                         |
+| IpAddressMenuItem     | Ip Address     | MENUTYPE_IPADDRESS   | IP_ADDRESS                                                         |
+| DateFormattedMenuItem | Formatted date | MENUTYPE_DATE        | GREGORIAN_DATE                                                               |
+| TimeFormattedMenuItem | Durations      | MENUTYPE_TIME        | TIME_DURATION_SECONDS, TIME_DURATION_HUNDREDS                                                               |
+| TimeFormattedMenuItem | Formatted time | MENUTYPE_TIME        | TIME_24H, TIME_12H, TIME_24_HUNDREDS, TIME_24H_HHMM, TIME_12H_HHMM |
 
 ## Creating an object from the designer
 
@@ -39,12 +40,33 @@ From the add dialog choose to create a text menu item and once it's selected the
 
 <figure><img src="/products/arduino-libraries/images/electronics/arduino/tcMenu/generatorui-edit-text.png" alt="image showing the text editor" /><figcaption>Text Item Editor UI</figcaption></figure>
 
-* maxLength: the allocated size of the string, anything copied in that's longer will be truncated.
-* editorType: at the moment plain text or IP address
+* Text Length: The number of characters in the string. Only for `PLAIN_TEXT`.
+* Editing Type: one of the "Edit Item Type" listed in the table above.
 
-Note that PLAIN_TEXT is one of the few menu item types that is variable length, so you should set the length before generating any other items and using the EEPROM auto allocation, otherwise an overlap may be possible.
+Note that PLAIN_TEXT is one of the few menu item types that is variable length, so you should set the length before generating any other items or using the EEPROM auto allocation, otherwise an overlap may be possible (even with dynamic menu EEPROM mode of operation).
 
 ## Working with complex editable items in code
+
+General documentation on using menu builder - [more about menu builder here](${relRef("fluent-menu-builder-intro.md")}):
+
+### Plain text items
+
+To create a plain text item using menu builder.
+
+    TcMenuBuilder& menuBuilder;
+    menuBuilder.textItem(MENU_ID, "Item Name", ROM_SAVE_LOC, length, NoMenuFlags, 
+            defVal, callbackFunction);
+
+The above will create a plain text item with the parameters defined as follows:
+
+* `MENU_ID`: The menu ID of the item.
+* `Item Name`: The name of the item.
+* `ROM_SAVE_LOC`: The EEPROM position where the item's value will be stored.
+* `Length`: The number of characters in the string.
+* `MenuFlags`: Menu flags for the item.
+* `defVal`: The initial value of the item.
+* `Callback Function`: The callback function to be invoked when the item is activated.
+
 
 To get and set the value of a plain text menu item:
 
@@ -55,6 +77,23 @@ To get/set the password field status use the below. Once the field is marked as 
 
     void setPasswordField(bool pwd)
     bool isPasswordField()
+
+### IP address items
+
+To create an IP address item using menu builder:
+
+    TcMenuBuilder& menuBuilder;
+    menuBuilder.ipAddressItem(MENU_ID, "Item Name", ROM_SAVE_LOC, NoMenuFlags, 
+            IpAddressStorage(127, 0, 0, 1), functionCallback);
+
+The above will create an IP address item with the following parameters:
+
+* `MENU_ID`: The menu ID of the item.
+* `Item Name`: The name of the item.
+* `ROM_SAVE_LOC`: The EEPROM position where the item's value will be stored.
+* `MenuFlags`: Menu flags for the item.
+* `IpAddressStorage`: The initial value of the item.
+* `Callback Function`: The callback function to be invoked when the item is activated.
 
 To get and set the value of an IpAddress menu item:
 
@@ -70,6 +109,25 @@ To get and set the value of an IpAddress menu item:
     // or as a string
     void copyValue(char* buffer, int bufferSize);
 
+### Time and Duration Item
+
+To create a time or duration item using menu builder:
+
+    TcMenuBuilder& menuBuilder;
+
+    menuBuilder.timeItem(MENU_ID, "Item Name", ROM_SAVE_LOC, EditItemType, NoMenuFlags, 
+            TimeStorage(12, 0, 0, 0), functionCallback);
+
+The above creates a time menu item with the parameters as follows:
+
+* `MENU_ID`: The menu ID of the item.
+* `Item Name`: The name of the item.
+* `ROM_SAVE_LOC`: The EEPROM position where the item's value will be stored.
+* `EditItemType`: The type of the item (see above possibilities in table).
+* `MenuFlags`: Menu flags for the item.
+* `TimeStorage`: The initial value of the item.
+* `Callback Function`: The callback function to be invoked when the item is activated.
+
 To get and set the value of a time item:
 
     // First we can get and set the time storage object
@@ -82,6 +140,25 @@ To get and set the value of a time item:
     uint8_t seconds;
     uint8_t hundreds;
 
+### Date Items
+
+To create a date item using menu builder:
+
+    TcMenuBuilder& menuBuilder;
+
+    menuBuilder.dateItem(MENU_ID, "Item Name", ROM_SAVE_LOC, NoMenuFlags, 
+                DateStorage(1, 1, 2020), callbackFunction)
+
+The above creates a time menu item with the parameters as follows:
+
+* `MENU_ID`: The menu ID of the item.
+* `Item Name`: The name of the item.
+* `ROM_SAVE_LOC`: The EEPROM position where the item's value will be stored.
+* `MenuFlags`: Menu flags for the item.
+* `DateStorage`: The initial value of the item.
+* `Callback Function`: The callback function to be invoked when the item is activated.
+
+
 To get and set the value of a date item:
 
     DateStorage getDate()
@@ -92,7 +169,17 @@ To get and set the value of a date item:
     uint8_t  month;
     uint8_t  day;
 
-## Creating a text menu item from the CLI
+
+
+### Creating customized editable text items using custom RT functions
+
+You can override nearly all the behavior of a text edit by providing a custom RT render callback. In the examples we show how to create a hex only editor using this method. You should ensure that you're familiar with how [runtime callbacks work](${relRef("based-on-runtimemenuitem.md")}) before proceeding.
+
+
+    menuBuilder.textCustomRt(menuid_t id, const char *name, EepromPosition eepromPosition, uint16_t textLength,
+                RuntimeRenderingFn renderFn, MenuFlags flags, const char *initial, MenuCallbackFn callbackFn
+
+## Create from CLI
 
 To create a text menu item [from the CLI](${relRef("tcmenu-cli-workflow.md")}) here is a template command (options in square brackets are optional):
 
@@ -116,30 +203,3 @@ The structure of a text menu item in the EMF file is:
         "staticDataInRAM": false
       }
     }
-
-Where itemType is one of:
-
-    PLAIN_TEXT
-    IP_ADDRESS
-    TIME_24H
-    TIME_12H
-    TIME_24_HUNDREDS
-    GREGORIAN_DATE
-    TIME_DURATION_SECONDS
-    TIME_DURATION_HUNDREDS
-    TIME_24H_HHMM
-    TIME_12H_HHMM
-
-## Creating items manually
-
-As always, the easiest way to generate items is in the designer. All the items have similar constructors, which can be looked up in the reference docs linked above. However, here we give a couple of examples to get you started:
-
-    // ipAddress item
-    [const] [PROGMEM] AnyMenuInfo minfoIpAddress = { "IpAddress", myId, myEepromAddress, 0, NO_CALLBACK };
-    IpAddressMenuItem menuIpAddress(&minfoIpAddress, IpAddressStorage(127, 0, 0, 1), &nextMenuPtr, [bool isInfoProgmem = true]);
-
-    // Text item  
-    [const] [PROGMEM] AnyMenuInfo minfoExtrasText = { "Text", myId, myEepromLocation, 0, NO_CALLBACK };
-    TextMenuItem menuExtrasText(&minfoExtrasText, "initial", size, nextItemPtr, [bool isInfoProgmem = true]);
-
-Above we create two textual items, one for text, one for IP addresses, the name of the callback method is `fnIpAddressRtCall/fnConnectivityTextCb` and most requests pass through to `ipAddressRenderFn/textItemRenderFn`. The menu item name will be "Text" or "IpAddress" and the callback is not set `NO_CALLBACK` for both. Change `myId` to the desired ID and `myEepromLocation` to a suitable storage location or 0xFFFF.

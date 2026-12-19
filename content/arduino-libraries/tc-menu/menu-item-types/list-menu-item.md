@@ -42,13 +42,7 @@ When you choose list, you can choose from the three types discussed above:
 * `RAM_ARRAY` - you will put strings into an array of a fixed size in RAM, which starts off populated with nullptr entries. You can vary the number of items in the list, but must never exceed  the initial array size. Initial rows is editable by you and is the size of the array created.
 * `FLASH_ARRAY` - designer will take the values upfront and generate them in the code, note that this is entirely in FLASH and the values can't be modified at runtime. With this mode, you add the text entries directly in designer, the list of entries will become editable. Initial rows is set to the number of items in the FLASH array.
 
-Callbacks in the INFO block, and from designer work exactly as any other item, when an item is selected in the list, the callback is called.
-
-## Creating a list menu item from the CLI
-
-To create a list menu item [from the CLI](${relRef("tcmenu-cli-workflow.md")}) here is a template command (options in square brackets are optional):
-
-    tcmenu create-item --parent 0 --type list --name ListName [--localonly --readonly --hide]
+Function Callbacks (INFO block and from designer) work exactly as any other item, when an item is selected in the list, the callback is called.
 
 The structure of a list menu item in the EMF file is:
 
@@ -66,6 +60,18 @@ The structure of a list menu item in the EMF file is:
         "visible": true,
         "staticDataInRAM": false
       }
+    }
+
+## How FLASH and RAM Based Lists are stored in designer
+
+For simple cases you can use a list that is based on an array, either in RAM or in FLASH and read only. If the list is read only, then you choose to locate the items in `FLASH_ARRAY`. In this mode the designer will create a constant array of strings. Each entry in the array is stored in the project `emf` as follows:
+
+    {
+      "id": itemID,
+      "listItems": [
+        "entry 1",
+        "entry 2"
+      ]
     }
 
 ## Accessing List Runtime items in code 
@@ -100,42 +106,35 @@ Now we will take a look at how to send a list via the API conceptually.
     Send Message
 
 Then in the API lists we use a List<string> to represent them. 
+
+## Generating code for all modes
+
+Using menu builder - [more about menu builder here](${relRef("fluent-menu-builder-intro.md")}):
+
+### RAM and FLASH based lists
  
-## Generating code and for various mode
+If you want a simple list of items that do not go above a fixed size, then use a RAM or FLASH based array. For this you simply set the initial rows large enough to cope with any list size you need, and then you can assign a RAM based string to each entry. Initially each entry in the RAM list will be set to nullptr will just render as empty. You can resize the rows to any number up to the array size.
 
-### FLASH Based Lists
+In designer, you can provide values for each of the list items and it will create an array for you. If you set the `FLASH` option it will make it `const` to ensure the array is read only in `FLASH`. The rendering is `nullptr` safe.
 
-For simple cases you can use a list that is based on an array, either in RAM or in FLASH and read only. If the list is read only, then you choose to locate the items in `FLASH_ARRAY`. In this mode the designer will create a constant array of strings. Each entry in the array is stored in the project `emf` as follows:
+    char* arrayOfItems[] = { "X", "Y", "Z", nullptr };
 
-    {
-      "id": itemID,
-      "listItems": [
-        "entry 1",
-        "entry 2"
-      ]
-    }
+    TcMenuBuilder& menuBuilder;
+    menuBuilder.listItemRam(MENU_ID, "Item Name", numRows, arrayOfItems, NoMenuFlags, callbackFunction);
+    menuBuilder.listItemFlash(MENU_ID, "Item Name", numRows, arrayOfItems, NoMenuFlags, callbackFunction);
 
-In code, the designer will then generate as follows:
+The above will create a list menu item backed by an array, the parameters are:
 
-    const char enumStrSubRamList1_0[] PROGMEM = "entry 1";
-    const char enumStrSubRamList1_1[] PROGMEM = "entry 2";
-    const char* const enumStrSubRamList1[] PROGMEM  = { enumStrSubRamList1_0, enumStrSubRamList1_1 };
-    const PROGMEM AnyMenuInfo minfoSubRamList1 = { "Name", myId, myEeprom, 0, myListCallback };
-    ListRuntimeMenuItem menuSubRamList1(&minfoSubRamList1, 2, enumStrSubRamList1, ListRuntimeMenuItem::FLASH_ARRAY, &menuSubRamListRam, INFO_LOCATION_PGM);
+- `ITEM_ID`: Unique identifier for the menu item (integer 1..50000)
+- `ItemName`: Display name of the menu item
+- `numRows`: number of rows in the list (must not exceed array size)
+- `arrayOfItems`: the actual data backing the list, `char* arrayOfItems[]`. Must be `const` if FLASH.
+- `NoMenuFlags`: Menu flags, use `NoMenuFlags` for no flags, or `MenuFlags().___` as appropriate
+- `callbackFunction`: Either a callback function or nullptr.
 
-### RAM based lists
- 
-If you want a simple list of items that do not go above a fixed size, then use a RAM based array. For this you simply set the inital rows large enough to cope with any list size you need, and then you can assign a RAM based string to each entry. Initially each entry in the RAM list will be set to nullptr will just render as empty. You can resize the rows to any number up to the array size.
+**RAM mode**: The character array will be available in your sketch, you can repopulate the list, and then set it as changed.
 
-In designer you simply set the number of rows to be the largest possible size you need, and it will create an array of nullptr's that size. Here is an example:
-
-    char* enumStrSubRamListRam[] = { nullptr, nullptr, nullptr, nullptr, nullptr, nullptr };
-    AnyMenuInfo minfoSubRamListRam = { "My Name", myId, myEeprom, 0, myCallbackFunction };
-    ListRuntimeMenuItem menuSubRamListRam(&minfoSubRamListRam, 6, enumStrSubRamListRam, ListRuntimeMenuItem::RAM_ARRAY, &menuSubRamListCustom, INFO_LOCATION_RAM);
-
-The character array will be available in your sketch, you can repopulate the list, and then set it as changed.
-
-## Implementing the list rendering callback
+### Creating lists based on a rendering callback
 
 Before reading this please ensure you've read [items based on RuntimeMenuItem](${relRef("based-on-runtimemenuitem.md")}), it provides the  core knowledge needed to understand the following code.
 
@@ -159,11 +158,28 @@ Into the above, we can handle the various `mode` and `row` cases with the most l
 
 Example of creating a custom item in code:
 
-    const PROGMEM AnyMenuInfo minfoSubRamListCustom = { "My Name", myId, myEeprom, 0, myActivateCallback };
-    ListRuntimeMenuItem menuSubRamListCustom(&minfoSubRamListCustom, 10, fnSubRamListCustomRtCall, nullptr, INFO_LOCATION_PGM);
+    TcMenuBuilder& menuBuilder;
+    menuBuilder.listItemRtCustom(MENU_ID, "ItemName", numRows, exampleListRenderFn, NoMenuFlags, callbackFunction);
+
+The above will create a list menu item backed by an RT call function, the parameters are:
+
+- `ITEM_ID`: Unique identifier for the menu item (integer 1..50000)
+- `ItemName`: Display name of the menu item
+- `numRows`: number of rows in the list (must not exceed array size)
+- `exampleListRenderFn`: the list RT callback function responsible for populating data. 
+- `NoMenuFlags`: Menu flags, use `NoMenuFlags` for no flags, or `MenuFlags().___` as appropriate
+- `callbackFunction`: Either a callback function or nullptr.
+
+
 
 ## Notes around performance and sizing of lists
 
 Although lists are efficient on the device, we need to be able to send them remotely, and to do that we send the whole list every time. The absolute maximum number of items a list can handle is 254, but there are limits you'll hit before that in the protocol because it uses a single ASCII character to store the index, so the remote limit is probably around 100 items, and if it updates very frequently, possibly less.
 
 In the future we may provide a configurable higher limit, that attempts to improve matters so that lists could hold far more items, and change the remote API to do delta publication, but right now follow the rules of thumb above. 
+
+## Creating a list menu item from the CLI
+
+To create a list menu item [from the CLI](${relRef("tcmenu-cli-workflow.md")}) here is a template command (options in square brackets are optional):
+
+    tcmenu create-item --parent 0 --type list --name ListName [--localonly --readonly --hide]

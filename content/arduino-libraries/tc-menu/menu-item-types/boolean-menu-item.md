@@ -47,6 +47,23 @@ You can check which type of naming (on/off, yes/no etc) it should use by calling
 
     BooleanNaming naming = menuItem.getBooleanNaming();
 
+## Creating a boolean menu item
+
+Using menu builder - [more about menu builder here](${relRef("fluent-menu-builder-intro.md")}):
+
+        TcMenuBuilder& menuBuilder;
+        menuBuilder.boolItem(MENU_ID, "ItemName", ROM_SAVE_LOC, NAMING_YES_NO, NoMenuFlags, defVal, callbackFunction);
+
+The above will create a boolean menu item, the parameters are:
+
+- `ITEM_ID`: Unique identifier for the menu item (integer 1..50000)
+- `ItemName`: Display name of the menu item
+- `ROM_SAVE_LOC`: save location, use `ROM_SAVE` or `DONT_SAVE` with dynamic EEPROM, otherwise a number.
+- `NoMenuFlags`: Menu flags, use `NoMenuFlags` for no flags, or `MenuFlags().___` as appropriate
+- `defVal`: The default value of the menu item
+- `callbackFunction`: a function to be called back on change 
+
+
 ## Creating a boolean menu item from the CLI
 
 To create an boolean menu item [from the CLI](${relRef("tcmenu-cli-workflow.md")}) here is a template command (options in square brackets are optional):
@@ -72,13 +89,3 @@ The structure of a boolean menu item in the EMF file is:
     }
 
 naming can be: TRUE_FALSE, YES_NO, ON_OFF, CHECKBOX
-
-## Creating a boolean item manually
-
-In nearly all cases it's better to create items using the designer. However, this is how you create an additional boolean item manually should it be required. You can drop the `const` and `PROGMEM` from the INFO structure if you choose to create in RAM (isInProgmem parameter set to false). Even for RAM items never change the ID after adding to `menuMgr`.
-
-    [const] BooleanMenuInfo minfoBoolItem [PROGMEM] = { "Bool Item", myId, eepromLocation, 1, 
-                                             NO_CALLBACK, NAMING_ON_OFF };
-    BooleanMenuItem menuBoolItem(&minfoBoolItem, false, &nextMenuItem, [bool isInfoProgmem=true]);
-
-Above we create a boolean item along with it's associated info structure. `myId` should be replaced with the unique ID for the item, `eepromLocation` should be replaced with either -1 (no eeprom location) or a location in ROM, `NO_CALLBACK` signifies there is no callback, you can replace this with a callback if there is one. Lastly, the `NAMING_ON_OFF` can be replaced with `NAMING_YES_NO` or `NAMING_TRUE_FALSE`. 

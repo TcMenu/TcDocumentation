@@ -30,7 +30,7 @@ From the add item dialog choose Enum item, the editor panel will look similar to
 
 <figure><img src="/products/arduino-libraries/images/electronics/arduino/tcMenu/generatorui-edit-enum.png" alt="image showing the enumeration editor" /><figcaption>Enumeration Item Editor UI</figcaption></figure>
 
-To add additional choices, press the Add button below the values list. Double click on the item in the list to edit it, press enter when done. Pressing remove deletes the selected item.
+To add additional choices, press the Add button below the values list. Click on the enum entry in the list to edit it. Pressing remove deletes the selected item.
 
 ## Working with enum menu items in code
 
@@ -48,6 +48,31 @@ Where:
 * buffer is where the string will be copied
 * size is the size of the buffer
 * idx is the index in the enum - for example from calling menuItem.getCurrentValue()
+
+## Creating an enum menu item
+
+Using menu builder - [more about menu builder here](${relRef("fluent-menu-builder-intro.md")}):
+
+    // somewhere globally define the array
+    const char* strEnumEntries[] = { "Item 0", "Item 1" };
+    constexpr int entrySize = 2;
+
+    // within setup..
+    TcMenuBuilder& menuBuilder;
+    menuBuilder..enumItem(MENU_ID, "Item Name", ROM_SAVE_LOC, strEnumEntries, entrySize, NoMenuFlags, defVal, callbackFuncton);
+
+The above will create an enum menu item, the parameters are:
+
+- `ITEM_ID`: Unique identifier for the menu item (integer 1..50000)
+- `ItemName`: Display name of the menu item
+- `ROM_SAVE_LOC`: save location, use `ROM_SAVE` or `DONT_SAVE` with dynamic EEPROM, otherwise a number.
+- `decPlaces`: The number of decimal places to format the value to
+- `strEnumEntries`: The array of strings to use for the enum entries
+- `entrySize`: The number of entries in the enumEntries array
+- `NoMenuFlags`: Menu flags, use `NoMenuFlags` for no flags, or `MenuFlags().___` as appropriate
+- `defVal`: The default enum selection
+- `callbackFunction`: a function to be called back on change
+
 
 ## Creating an enum menu item from the CLI
 
@@ -75,28 +100,3 @@ The structure of a float menu item in the EMF file is as follows, you can add an
         "staticDataInRAM": false
       }
     }
-
-## Creating an enum item manually
-
-In nearly all cases it's better to create items using the designer. However, this is how you create an additional enum item manually should it be required. **We strongly recommend that you do not create EnumMenuItem manually, instead use ScrollChoice items for this.**
-
-    // first we create text strings for each of the choices
-    // if on AVR/ESP then PROGMEM keyword is needed.
-    const char enumStrFruits_0[] PROGMEM  = "Apples";
-    const char enumStrFruits_1[] PROGMEM  = "Oranges";
-    const char enumStrFruits_2[] PROGMEM  = "Pears";
-    const char enumStrFruits_3[] PROGMEM  = "Plums";
-    const char enumStrFruits_4[] PROGMEM  = "Grapes";
-    
-    // Now we assemble the list of enumerations, again on AVR/ESP use progmem
-    const char* const enumStrFruits[] PROGMEM  = { 
-            enumStrFruits_0, enumStrFruits_1, enumStrFruits_2,
-            enumStrFruits_3, enumStrFruits_4 
-    };
-    const EnumMenuInfo PROGMEM minfoFruits = { "Fruits", myId, eepromLocation, numChoices,
-                                               NO_CALLBACK, enumStrFruits };
-    EnumMenuItem menuFruits(&minfoFruits, 0, &nextMenuItem);
-    
-Above we create an enum item along with it's associated info structure and choices. `myId` should be replaced with the unique ID for the item, `eepromLocation` should be replaced with either -1 (no eeprom location) or a location in ROM, `NO_CALLBACK` signifies there is no callback, you can replace this with a callback if there is one. 
-
-Each of the choices has it's own string `enumStrFruits_N`, and then they are assembled into a list of choices `enumStrFruits`, finally these are passed into the Info block as the last parameter.

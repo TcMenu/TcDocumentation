@@ -85,6 +85,42 @@ To get and set the current choice index
     void setCurrentValue(newIdx, silent = false);
     int idx = getCurrentValue();
 
+## Creating a scroll choice menu item
+
+Importantly, the scroll choice menu item returns a builder object that you must configure to actually build the menu item. Once you've configured the builder, you can call `endItem()` to return back to building menu items.
+
+Using menu builder - [more about menu builder here](${relRef("fluent-menu-builder-intro.md")}):
+
+    TcMenuBuilder& menuBuilder;
+    builder.scrollChoiceBuilder(MENU_ID, "ItemName", ROM_SAVE_LOC, NoMenuFlags, callbackFunction)
+     .fromRomChoices(romArrayLocation, numItems, fixedItemSize);
+     .cachingEepromValues()
+     .endItem(); <<== return back to building menu items
+
+### The build options for scroll choice menu item
+
+The `fromRomChoices` and `fromRamChoices` methods are used to specify the location of pre-calculated choices. They take three parameters:
+
+- `memoryLocation`: The location of the ROM array containing the choices.
+- `numItems`: The number of items in the ROM array.
+- `fixedItemSize`: The size of each item in the ROM array.
+
+You can instead use a custom RT function via `ofCustomRtFunction` to calculate the choices at runtime. This is useful if you want to dynamically generate the choices based on some condition or data.
+
+- `customRtFunction`: a function to be called back on change
+- `numOfChoices`: The number of choices to be calculated by the custom RT function
+
+### The actual menu item options
+
+The above will create a scroll choice menu item, the parameters are:
+
+- `ITEM_ID`: Unique identifier for the menu item (integer 1..50000)
+- `ItemName`: Display name of the menu item
+- `ROM_SAVE_LOC`: save location, use `ROM_SAVE` or `DONT_SAVE` with dynamic EEPROM, otherwise a number.
+- `NoMenuFlags`: Menu flags, use `NoMenuFlags` for no flags, or `MenuFlags().___` as appropriate
+- `defVal`: The default value of the menu item
+- `callbackFunction`: a function to be called back on change
+
 ## Creating a scroll choice menu item from the CLI
 
 To create a scroll choice menu item [from the CLI](${relRef("tcmenu-cli-workflow.md")}) here is a template command (options in square brackets are optional):
@@ -114,23 +150,3 @@ The structure of a scroll choice menu item in the EMF file is:
 Where choice mode is one of: 
     
     ARRAY_IN_EEPROM, ARRAY_IN_RAM, CUSTOM_RENDERFN
-
-## Manually creating a ScrollChoice item 
-
-Firstly, you can use an info block, that defines the name, ID and EEPROM location. Then create the scroll choice to use the info block:
-
-    [const] [PROGMEM] AnyMenuInfo minfoScroll = { "Scroll", myId, myEepromLocation, 0, NO_CALLBACK };
-    ScrollChoiceMenuItem(minfoScroll, myRuntimeCallback, currentSel, numberOfItems, 
-                         &nextMenuItem, isPgm);
-
-Secondly, you can use the callback method for everything:
-
-    RENDERING_CALLBACK_NAME_INVOKE(fnScrollChoiceCb, enumItemRenderFn, "Choice", 
-                                   myEepromLocation, NO_CALLBACK)
-    ScrollChoiceMenuItem menuScrollChoice(myId, fnScrollChoiceCb, 0, 
-                                   romLocation, itemWidth, noItem, &nextMenuItem);
-
-Above we create a Choice item with the choices in EEPROM, the name of the callback method is `fnScrollChoiceCb` and most requests pass through to `enumItemRenderFn`. The menu item name will be "Choice" and its menu changed callback is `NO_CALLBACK`, you could instead define a callback. Change `myId` to the desired ID and `myEepromLocation` to a suitable storage location or 0xFFFF.
-
-We then specify the location in ROM where the array starts, and the width of each item and number of items. You can see the reference docs (link at top of page) for the RAM and custom constructors.
-
