@@ -75,30 +75,35 @@ Firstly, if we are interested in the outcome of the dialog, we must give the dia
 
 ### Creating a regular dialog
 
-Next we get hold of the dialog and initialise it. Here we choose a dialog with OK and CANCEL as options:
-
-    BaseDialog* dlg = renderer.getDialog();
-    dlg->setButtons(BTNTYPE_OK, BTNTYPE_CANCEL, 1);
-
-If you are using a menu based dialog (nearly all except Uno renderers), you can get hold of it directly without casting using:
+The recommended way to show a dialog is using `withMenuDialogIfAvailable`, which safely obtains the `MenuBasedDialog` and only runs your code if the dialog is available. This is the pattern used in most of the library examples:
 
     withMenuDialogIfAvailable([](MenuBasedDialog* dlg) {
-        // code that relies on the menu based dialog.
+        dlg->setButtons(BTNTYPE_CLOSE, BTNTYPE_NONE);
+        dlg->showRam("Saved", false);
+        dlg->copyIntoBuffer("All Items");
+    });
+
+Alternatively, for Uno low memory renderers or if you need the base `BaseDialog` type, you can get the dialog directly from the renderer:
+
+    BaseDialog* dlg = renderer.getDialog();
+    if(dlg && !dlg->isInUse()) {
+        dlg->setButtons(BTNTYPE_OK, BTNTYPE_CANCEL, 1);
+        dlg->show(pgmHeaderText, remoteAllowed, onDialogFinished);
+        dlg->copyIntoBuffer("Hello");
     }
 
-Now we call the show method to make the dialog take over the screen
+Note: when using `renderer.getDialog()` directly, you should always check the pointer is not null and that the dialog is not already in use before proceeding, as shown above.
 
-    // for all cases and versions, you call show providing a character arry in progmem.
-    dlg->show(pgmHeaderText, remoteAllowed, onDialogFinished); // true = shows on remote sessions.
+The `show` and `showRam` methods display the dialog:
 
-* pgmHeaderText is the header text for the dialog
+    // show with header text in program memory (PROGMEM)
+    dlg->show(pgmHeaderText, remoteAllowed, onDialogFinished);
+    // show with header text in RAM
+    dlg->showRam(headerRamText, remoteAllowed, onDialogFinished);
+
+* headerText is the header text for the dialog
 * remoteAllowed true if should appear on all remote controls
 * onDialogFinished an optional callback when a button is pressed to dismiss the dialog
-  
-There are also newer versions of show that have additional features:
-
-    // additionally for newer versions you can provide header text that is located in RAM
-    void showRam(const char* headerRam, bool allowRemote, CompletedHandlerFn completedHandler = NULL);
 
 Lastly we can copy some text into the second line of the dialog (not program memory):
 

@@ -38,6 +38,17 @@ Each item has a type that defines what kind of data it can hold, for example an 
 * Fully qualified variable name (recommended): menuSettingsBrightness
 * Unqualified variable name: menuBrightness 
 
+### Accessing menu items using getMenuXxx() functions
+
+When using fluent API, the generated code also creates a type-safe accessor function for each menu item. For a menu item called `Brightness` in the `Settings` sub menu, the accessor function would be `getMenuSettingsBrightness()`. This returns a reference to the correctly typed menu item. Using these accessor functions is the recommended approach and is used consistently in all the library examples:
+
+    // recommended: use the type-safe accessor function
+    int val = getMenuSettingsBrightness().getCurrentValue();
+    getMenuSettingsBrightness().setCurrentValue(50);
+
+    // also works: use the variable name directly
+    int val = menuSettingsBrightness.getCurrentValue();
+
 This guide is designed to be read in conjunction with the [tcMenu reference documentation](${refdocs("/tcmenu/html/_menu_items_8h.html")}).
 
 ## Using the fluent API, AKA menu builder
@@ -68,11 +79,11 @@ On the designer you edit these parameters by selecting the menu item from the tr
 
 When an item changes, the manager can call you back to let your code take appropriate action, if you provide a function name in the designer, it will be generated in your sketch only if it doesn't already exist. When no callback is required simply leave the field blank.
 
-This is a simple example showing how we would control a PWM channel based on the value of a menu Item. In this example we have an `AnalogMenuItem` called `menuExample`, that has the same range of values as the PWM channel. The notification callback field would be populated with `onExampleChanged`.
+This is a simple example showing how we would control a PWM channel based on the value of a menu Item. In this example we have an `AnalogMenuItem` called `Example`, that has the same range of values as the PWM channel. The notification callback field would be populated with `onExampleChanged`.
 
     void CALLBACK_FUNCTION onExampleChanged(int id) {
-        analogWrite(somePwmPin, menuExample.getCurrentValue()); 
-    } 
+        analogWrite(somePwmPin, getMenuExample().getCurrentValue()); 
+    }
 
 For advanced users you can click the "edit" button shown to the right of the callback, where you can select from one of the options in the callback type combo:
 

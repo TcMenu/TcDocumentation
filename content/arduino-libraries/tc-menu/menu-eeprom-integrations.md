@@ -15,13 +15,28 @@ toc_needed = true
 
 Menu Manager makes it easy to load from and save values to EEPROM between runs. Each menu item can optionally have a storage point in the EEPROM area (-1 / 0xffff means not stored). Any items that have a valid EEPROM address will be persisted upon calling the `save` function on menuMgr, and similarly, will be read back by calling `load`.
 
-    void menuMgr.load(magicKey = 0xfade, firstRunCallback = NULL);
-    void menuMgr.save(magicKey = 0xfade);
+    menuMgr.load(magicKey, onEepromEmpty);
+    menuMgr.save(magicKey);
 
 Where:
 
-* magicKey this value is stored in the first two bytes of the ROM and then read back before loading. If the values do not match, no loading takes place.
-* firstRunCallback is a task manager task that only called when the magic key does not match, to make any preparations needed.
+* `magicKey` (default `0xfade`) this value is stored in the first two bytes of the ROM and then read back before loading. If the values do not match, no loading takes place.
+* `onEepromEmpty` (default `nullptr`) a function or lambda that is called when the magic key does not match (ie first run), to initialise default values.
+
+In practice, most of the library examples use `load` with a custom magic key and a lambda to set defaults on first run:
+
+    menuMgr.load(0xd00d, [] {
+        // called on first run when EEPROM is empty - set sensible defaults
+        getMenuDecimal().setCurrentValue(4);
+        getMenuBrightness().setCurrentValue(50);
+    });
+
+You can also call `load` without parameters to use defaults, or with just a magic key:
+
+    menuMgr.load();          // uses default magic key 0xfade, no first-run callback
+    menuMgr.load(0xd00d);    // custom magic key, no first-run callback
+
+**Important for ESP boards and Preferences-based storage:** After calling `save()`, you may need to commit the data to flash. For example with ESP EEPROM class call `EEPROM.commit()`, or for ESP32 Preferences call `prefsStore.commit()`. Similarly for STM32 battery-backed RAM, call `commit()` on the backing store. The examples demonstrate this pattern.
 
 NOTE: during `load()` the menu item callbacks are NOT run, this leads to instability because `load` is often called long before the application is fully initialised. We recommend your app should not rely on this behavior. However, should you wish to run the callbacks, you do so manually once your application is fully loaded, and the examples show how to do this.
 
@@ -129,6 +144,23 @@ You can load and save single items, there are two global functions to allow this
     saveMenuItem(eeprom, theItem);
 
 Get the EEPROM from menu manager using `menuMgr.getEepromAbstraction()`, and provide a pointer to a single menu item.
+
+## Loading and saving when using TcMenuBuilder (fluent API)
+
+When using the fluent `TcMenuBuilder` API to create menu items at runtime, you should use the standalone `saveMenuStructure` and `loadMenuStructure` functions from `EepromItemStorage.h` instead of the `menuMgr.load()`/`save()` methods:
+
+    #include <EepromItemStorage.h>
+
+    // in setup, after setupMenu()
+    loadMenuStructure(menuMgr.getEepromAbstraction(), 0xd00d);
+
+    // when saving (for example in a "Save" action callback)
+    void CALLBACK_FUNCTION onSaveItem(int id) {
+        saveMenuStructure(menuMgr.getEepromAbstraction(), 0xd00d);
+        // don't forget to commit on ESP/Preferences-based storage
+    }
+
+See the ESP32S3Tiny and UnoR4Disco examples for complete working demonstrations of this pattern.
 
 ## Setting up EEPROM support manually
 

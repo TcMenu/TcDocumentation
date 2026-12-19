@@ -70,22 +70,22 @@ You can use additional rotary encoders with tcMenu, but the menu library will al
 
 **Take special note of the fact that switches gets initialised during the `setupMenu` call, so anything you add to switches must be after that.**
 
-Let's say for example that you wanted an additional encoder that controlled a menu called 'Volume' with variable name `menuVolume`. What you'd do is configure the first encoder to control the menu as usual and it will take slot 0, then during your setup method register an additional encoder in slot 1. 
+Let's say for example that you wanted an additional encoder that controlled a menu called 'Volume'. What you'd do is configure the first encoder to control the menu as usual and it will take slot 0, then during your setup method register an additional encoder in slot 1. 
 
     // somewhere globally, define the variable 
     HardwareRotaryEncoder* secondEncoder;
 
-    void setuo() {
+    void setup() {
     
         // other stuff...
         
         setupMenu(); // Important! This must be before any usage of switches
         
-        // here we assume that menuVolume was defined in your menu project as an analog item
+        // here we use the getMenuVolume() accessor to get a reference to the menu item
         secondEncoder = new HardwareRotaryEncoder(pinA, pinB, [](int encoderValue) {
-            menuVolume.setCurrentValue(encoderValue);
+            getMenuVolume().setCurrentValue(encoderValue);
         });
-        secondEncoder->changePrecision(menuVolume.getMaximumValue(), menuVolume.getCurrentValue());
+        secondEncoder->changePrecision(getMenuVolume().getMaximumValue(), getMenuVolume().getCurrentValue());
         switches.setEncoder(1, secondEncoder);
     }
 

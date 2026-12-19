@@ -107,7 +107,7 @@ If we extend the class `CustomDrawing` and provide that instance to the renderer
             if(userClick) renderer.giveBackDisplay();
             // for example to update a menu based on current value of the encoder.
             // don't forget you could call changePrecision in started(..) 
-            menuAnalogToAlter.setCurrentValue(currentValue);
+            getMenuAnalogToAlter().setCurrentValue(currentValue);
         }
     } myDrawingClass;
 
@@ -156,12 +156,12 @@ You then set the main colors for the dashboard (background and primary foregroun
 
 Now you can add drawing items for each menu item you want on the dashboard:
 
-To add a drawing item thats based on a menu item we call `addDrawingItem`
+To add a drawing item that's based on a menu item we call `addDrawingItem`
 
-    mainDashboard->addDrawingItem(&menuItem, Coord(x, y), &drawingParameters, valueChars,
+    mainDashboard->addDrawingItem(&getMenuMyItem(), Coord(x, y), &drawingParameters, valueChars,
                                   [overrideTitle = nullptr], [updateTicks = 5]);
 
-Where `menuItem` is the item to present, then the coordinates provided by the `Coord` are the top left, the `drawingParameters` are described below, the valueChars is the width in characters, you can optionally override the title for the item, and optionally set how many ticks the value highlights on update for. Colors are best provided using the `RGB(red, green, blue)` macro using values between 0..255.
+Where the first parameter is a pointer to the menu item to present (use the `getMenuXxx()` accessor to get the reference, then take its address with `&`), then the coordinates provided by the `Coord` are the top left, the `drawingParameters` are described below, the valueChars is the width in characters, you can optionally override the title for the item, and optionally set how many ticks the value highlights on update for. Colors are best provided using the `RGB(red, green, blue)` macro using values between 0..255.
 
 The simplest drawing parameters is defined as follows, the colors are fixed, and you can provide alignment (see below) and font:
 
