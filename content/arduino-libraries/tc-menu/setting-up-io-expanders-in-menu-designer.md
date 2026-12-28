@@ -26,6 +26,8 @@ The **Configured IO Expanders** table lists every IO expander available in the p
 * **`devicePins` (Internal)** is always present by default and represents the microcontroller's built-in GPIO pins. It cannot be edited or deleted.
 * Any custom or I2C expanders you add appear in this table with **Edit** and **Delete** action buttons.
 
+<figure><img src="/products/arduino-libraries/images/electronics/arduino/tcMenu/io-expander-management-dialog.png" alt="managing IO Expanders in menu designer" /><figcaption>Managing IO Expanders in menu designer</figcaption></figure>
+
 ## Adding a new IO Expander
 
 To add an expander, click **Add New** in the **Configured IO Expanders** header to open the **Add IO Expander** dialog:
@@ -38,6 +40,8 @@ To add an expander, click **Add New** in the **Configured IO Expanders** header 
    * **MCP23017 I2C 16-bit IO**
    * **AW9523 I2C 16-bit IO / LED**
 3. Configure the type-specific options (described below) and click **Save** (or **Cancel** to discard).
+
+<figure><img src="/products/arduino-libraries/images/electronics/arduino/tcMenu/io-expander-adding-editing.png" alt="managing IO Expanders in menu designer" /><figcaption>Adding/Editing IO Expanders in menu designer</figcaption></figure>
 
 ### Adding Custom IO Device
 
@@ -79,5 +83,7 @@ Once your IO expanders are configured, you can assign them to any plugin that su
 1. Click **Generate Code** in the top navigation bar.
 2. Locate the IO expander property on your input or display plugin (for example, on switch/rotary encoder input plugins or LiquidCrystalIO display plugins).
 3. Use the dropdown selector to choose either **Internal** (to use the microcontroller's built-in `devicePins`) or the **Name** of any IO expander you added in **Edit IoExpanders**.
+
+<figure><img src="/products/arduino-libraries/images/electronics/arduino/tcMenu/io-expander-in-code-generator.png" alt="Choosing IO Expanders in code generator" /><figcaption>Choosing IO Expanders in code generator</figcaption></figure>
 
 Multiple plugins can select the same IO expander—for example, you can share a single PCF8574 or MCP23017 between an LCD display plugin and a switch/encoder input plugin. When you generate code, TcMenu Designer wires each plugin to the selected `IoAbstractionRef` automatically.
