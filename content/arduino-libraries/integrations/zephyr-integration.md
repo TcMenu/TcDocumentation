@@ -14,7 +14,7 @@ Zephyr is an embedded operating system and abstraction around different hardware
 
 Define `BUILD_FOR_ZEPHYR_WEST` consistently for the application and libraries to select the Zephyr integration. `PlatformDetermination.h` uses a 32-bit `pinid_t` and pulls in the Zephyr platform support. It will link with the needed base libraries.
 
-[Fully worked examples are available for Zephyr](https://github.com/TcMenu/tcLibraryDev).
+[Fully worked examples are available for Zephyr](https://github.com/TcMenu/zephyr-examples).
 
 ## Working with GPIO
 

@@ -16,7 +16,7 @@ Define `BUILD_FOR_STM32CUBE_CMAKE` consistently for the application and librarie
 
 `TaskPlatformDeps.h` selects the STM32Cube support header, which includes `cmsis_os.h` and either the header named by `TCLOG_STM32_HAL_INCLUDE` or a visible `main.h`. The application must provide C-linkage `millis()`, `micros()` and `yield()` functions. The delay implementation uses CMSIS-RTOS `osDelay()`.
 
-[Fully worked examples are available for STM32Cube](https://github.com/TcMenu/tcLibraryDev).
+[Fully worked examples are available for STM32Cube](https://github.com/TcMenu/stm32-examples).
 
 ## Working with GPIOs
 

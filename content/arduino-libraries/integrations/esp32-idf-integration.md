@@ -16,7 +16,7 @@ In order to enable this support, define `BUILD_FOR_ESP32_IDF` as a CMake flag, c
 
 `PlatformDetermination.h` also checks `BUILD_FOR_ESP32_IDF_CMAKE` when deciding whether to include `Arduino.h`, but the actual IO, SPI and task manager IDF branches check `BUILD_FOR_ESP32_IDF`; use the latter to select the integration.
 
-[Fully worked examples are available for ESP32-IDF](https://github.com/TcMenu/tcLibraryDev).
+[Fully worked examples are available for ESP32-IDF](https://github.com/TcMenu/tcLibraryDev/tree/main/cmakeEsp32).
 
 ## Working with GPIO
 

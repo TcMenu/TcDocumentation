@@ -14,7 +14,7 @@ PicoSDK is the Raspberry Pi provided SDK for native Raspberry Pi Pico builds. It
 
 Define `BUILD_FOR_PICO_CMAKE` consistently for the application and libraries to select native PicoSDK support. 
 
-[Fully worked examples are available for PicoSDK](https://github.com/TcMenu/tcLibraryDev).  
+[Fully worked examples are available for PicoSDK](https://github.com/TcMenu/tcLibraryDev/tree/main/cmakeProject).  
 
 In this case `PlatformDetermination.h` includes `pico/stdlib.h` and uses an 8-bit `pinid_t`. As `PicoSDK` uses pin-numbers itself internally, the mapping is trivial just a thin wrapper around SDK calls. It needs no intermediate mapping objects.
 
