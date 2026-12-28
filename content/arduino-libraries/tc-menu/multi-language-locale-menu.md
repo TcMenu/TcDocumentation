@@ -16,7 +16,7 @@ toc_needed = true
 
 Your embedded menu project can use Java-style [resource bundles](https://www.baeldung.com/java-resourcebundle). You define translated strings in an `i18n` directory, refer to those strings from your menu definition or C++ code, and the code generator creates C++ headers for the selected language.
 
-We enable the support by adding an `i18n` directory within the project that has at least a properties file named `project-lang.properties` within it. You can either enable it within [TcMenu Web Designer](https://designer.thecoderscorner.com), or manually set up the directories yourself.
+To enable the i18n support add an `i18n` directory within the project that has at least a properties file named `project-lang.properties` within it. Although this can be done in the start project wizard, it is probably best to create the directory and file yourself.
 
 Once you've enabled i18n support, each menu item (and even additional strings in your application) can be localized. The method is slightly different for manually maintained menu builder fluent API and static projects. Each is described in detail later.
 
@@ -30,14 +30,14 @@ Let's take a project that has been localized to both English and French. We norm
             project-lang.properties
             project-lang_fr.properties
 
-Here is an example properties file:
+Here is an example properties file, assuming a menu item created with name of `%menu.3.name` and enum entries of `%menu.3.enum.0` and `%menu.3.enum.1`:
 
     menu.3.enum.1=Item2
     menu.3.enum.0=Item 1
     menu.3.name=Enum
     project.name=Adafruit Dashboard
 
-We can see that entries are in the form `key=value`. If you're using fluent API instead of round tripping, whereever you could provide a `const char*` AKA a constant string of characters such as `"hello world"` you can replace with a localized string.
+We can see that entries are in the form `key=value`. If you're using fluent API instead of round tripping, wherever you could provide a `const char*` AKA a constant string of characters such as `"hello world"` you can replace with a localized string.
 
 There are many good editors that support resource bundles, including most Jetbrains IDEs and VS Code.
 
@@ -57,12 +57,12 @@ Every build of the locale header files (either using designer or the simple Pyth
       my.property.name=hello world
 
       // C++ code header - can be used in code needing a const char[] / string.
-      #define TC_I18N_MY_PROPERTY_NAME="hello world"
+      #define TC_I18N_MY_PROPERTY_NAME "hello world"
 
 We plan to soon add support for changing languages at runtime, but this requires a little work. However, when you're using the locale definitions above, access the values using this function as that will eventually allow for runtime language switching. Here are two code examples:
 
      const char* myStr = getTcLocaleString(TC_I18N_MY_PROPERTY_NAME);
-     auto len = strllen(getTcLocaleString(TC_I18N_MY_PROPERTY_NAME));
+     auto len = strlen(getTcLocaleString(TC_I18N_MY_PROPERTY_NAME));
 
 Although at the moment this is passthrough, it will eventually work with a global locale object.
 
