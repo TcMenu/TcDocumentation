@@ -114,6 +114,10 @@ The platform guides describe how the libraries select their GPIO, I2C, SPI and t
 
 The build flags below apply across the libraries; platform selection flags and platform-specific requirements are described in the guides.
 
+## Developing with PlatformIO and native toolchains
+
+We've got a full range of starter projects for native toolchains and PlatformIO. See the [tcLibraryDev repo for native toolchains and platformio setup](https://github.com/TcMenu/tcLibraryDev) as a starting point. This page also links to starter examples for ESP32-IDF, PicoSDK, Zephyr West, and STM32Cube. 
+
 ## Defining Build Flags and Platform settings
 
 Most of our libraries support adding a file locally in the root of your source called `zio_local_definitions.h`, once added this will be included by the platform determination before doing anything else. This allows two ways of setting build level flags, firstly by providing them in the build options, secondly within this file. This means that you can easily define build options when using Arduino 1.x IDE.
