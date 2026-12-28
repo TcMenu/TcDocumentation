@@ -50,7 +50,7 @@ From version 2.2 onwards authentication can be added to you project by the desig
 
 <figure><img src="/products/arduino-libraries/images/apps/tcmenu/codegen-rom-auth-selection.jpg" alt="code generator authenticator area" /><figcaption>Code generator - authenticator and eeprom settings</figcaption></figure>
 
-Once selected the following dialog will be presented:
+An example below shows EEPROM authentication storage selected:
 
 <figure><img src="/products/arduino-libraries/images/apps/tcmenu/codegen-choose-authenticator.jpg" alt="Authentication selection dialog" /><figcaption>Authentication selection dialog</figcaption></figure>
 
