@@ -14,13 +14,15 @@ Our ESP32-IDF support classes allow a complete menu to be built on an ESP32 devi
 
 In order to enable this support, define `BUILD_FOR_ESP32_IDF` as a CMake flag, consistently across the library and application compilation units. This selects the IDF platform rather than Arduino, with an 8-bit `pinid_t`. ESP32 using an Arduino core instead follows the [Arduino integration](${relRef("arduino-integration.md")}).
 
-`PlatformDetermination.h` also checks `BUILD_FOR_ESP32_IDF_CMAKE` when deciding whether to include `Arduino.h`, but the actual IO, SPI and task manager IDF branches check `BUILD_FOR_ESP32_IDF`; use the latter to select the integration.
+Given our libraries support both Arduino/ESP32 and ESP32-IDF directly, `PlatformDetermination.h` checks `BUILD_FOR_ESP32_IDF` when deciding if it should include `Arduino.h` and use Arduino functions. In some cases even in Arduino mode, the determination will choose direct ESP32-IDF functions where better options are available.
 
 [Fully worked examples are available for ESP32-IDF](https://github.com/TcMenu/tcLibraryDev/tree/main/cmakeEsp32).
 
 ## Working with GPIO
 
-The ESP32 platform implementations provide GPIO mappings for Analog and Digital IO. Just like IoAbstraction, the ESP32-IDF also uses indexed pin-number, so no intermediate mapping is required. The abstraction provides a very thin wrapper onto ESP-IDF GPIO functions. Similarly, the for the analog IO.
+The ESP32 platform implementations provide GPIO mappings for Analog and Digital IO. Just like IoAbstraction, the ESP32-IDF also uses indexed pin-number GPIO identification, so no intermediate mapping is required. 
+
+The abstraction provides a very thin wrapper onto ESP-IDF GPIO and Analog IO functions. All of these functions are implemented using ESP-IDF API functions.
 
 ## Working with I2C and SPI
 

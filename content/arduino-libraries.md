@@ -1,6 +1,6 @@
 ---
-title: "Arduino and mbed Libraries"
-description: "Arduino and mbed Libraries"
+title: "Embedded Libraries and Frameworks"
+description: "Arduino, PicoSDK, ESP32-IDF, STM32Cube, Zephyr-West, mbed6 Embedded Libraries and Frameworks"
 date: "2015-05-04"
 author: "system"
 showChildren: true
@@ -28,7 +28,7 @@ The guide links are starting points, and the API links lead to generated referen
 
 ## What boards do our libraries support?
 
-As you can see, tcMenu framework supports a wide range of hardware, including nearly every official Arduino board, most ESP boards, along with PicoSDK, StmCube, ESP-IDF, and mbed boards with or without an RTOS. We test our releases on the boards below. 
+As you can see, tcMenu framework supports a wide range of hardware, including nearly every official Arduino board, most ESP boards, along with PicoSDK, STM32Cube, ESP-IDF, and mbed boards with or without an RTOS. We test our releases on the boards below. 
 
 | Platform                                                     | Processor     | Libraries    | Locking           | DAC | Developer boards we test with   | 
 |--------------------------------------------------------------|---------------|--------------|-------------------|-----|---------------------------------|
@@ -55,9 +55,7 @@ As you can see, tcMenu framework supports a wide range of hardware, including ne
 
 ### CAS and thread safety notes: 
 
-From 5.0, the default library behavior is to try and use `std::atomic`. If it is available and always lock-free, we then try and use `compare_and_exchange_strong`, reverting to ISR friendly memory barriers for the platform. For unknown boards that we don't explicitly test, there is a preprocessor warning if the board cannot be properly configured.
-
-In summary, as long as you don't see a critical warning in compiler output, your board is most likely safe and fully supported.
+From 5.0 onwards, the default library behavior is to try and use `std::atomic`. If it is available and always lock-free, we then try and use `compare_and_exchange_strong`, reverting to ISR friendly memory barriers for the platform. For unknown boards that fall outside of determination, there is a preprocessor warning that atomic configuration has failed.
 
 Below we explain how the library detects the platform and how it provides thread safety. This is an approximate and simplified pseudocode representation:
 
@@ -75,16 +73,16 @@ Else If std::atomic available?
         Use primask/barrier
     Else if board is ESP based
         Use ESP based memory barrier
-    Else if board is RISKV based
-        Use RISKV based memory barrier
+    Else if board is RISK-V based
+        Use RISK-V based memory barrier
     End If
 Else (std::atomic not present)
     If ARM processor
         Use primask/barrier
     Else if board is ESP based
         Use ESP based memory barrier
-    Else if board is RISKV based
-        Use RISKV based memory barrier
+    Else if board is RISK-V based
+        Use RISK-V based memory barrier
     Else
         Warn that interrupts/nointerrupts fallback is used
     End If
@@ -187,7 +185,7 @@ Menu item and iteration settings:
 * `NAME_SIZE_T` sets the size of the char field for name items, defaults to 20 chars.
 * `UNIT_SIZE_T` sets the size of the char field for analog item units, defaults to 5 chars.
 * `TCMENU_NO_DEFAULT_ENCODER` do not allocate a default encoder when there is no other encoder.
-* `BUILDER_ALLOCATER_SIZE` used by the builder to deterime the block size for info blocks. Defaults to 10 that allows up to 80 items.
+* `BUILDER_ALLOCATER_SIZE` used by the builder to determine the block size for info blocks. Defaults to 10 that allows up to 80 items.
 
 Remote connectivity settings:
 
