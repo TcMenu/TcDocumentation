@@ -11,23 +11,17 @@ banner: "/products/arduino-libraries/images/front/tcMenu-banner.png"
 titleimg: "/products/arduino-libraries/images/electronics/arduino/themes/ice-white-ltdc.jpg"
 ---
 
-tcMenu helps you build menus for embedded devices, from simple configuration screens to interfaces for monitoring and controlling your application. It supports Arduino, ESP32-IDF, Pico SDK, STM32Cube, Zephyr, and mbed, with a choice of displays, inputs and remote interfaces. tcMenu is Apache-licensed, including for commercial use.
-
-Design your menu in the [web-based tcMenu Designer](https://designer.thecoderscorner.com/), choose your board and hardware, and generate code for your project. For inspiration, explore the [Arduino examples](https://github.com/TcMenu/tcMenuLib/tree/main/examples).
-
-**New to tcMenu?** Start with the [Designer documentation](${relRef("tcmenu-designer.md")}). **Already using it?** Browse the guides below or the [API reference](/tcmenu/html/index.html).
+tcMenu helps you build menus for embedded devices, from simple configuration screens to full monitoring and control interfaces. It is Apache-licensed (including for commercial use) and supports Arduino, ESP32-IDF, Pico SDK, STM32Cube, Zephyr, and mbed, with a wide range of displays, inputs, and remote interfaces.
 
 ${blockClear("left")}
 
 ## Get started
 
-* [Start web-based tcMenu Designer](https://designer.thecoderscorner.com/)
-* [Documentation for web-based tcMenu Designer](${relRef("tcmenu-designer.md")})
-* In your IDE, either install the tcMenu library in Arduino IDE or [Set Up CMake/PlatformIO](https://github.com/TcMenu/tcLibraryDev/)
+* Design your menu in the [web-based tcMenu Designer](https://designer.thecoderscorner.com/) and generate code for your board and hardware — see the [Designer documentation](${relRef("tcmenu-designer.md")}) if you're new to tcMenu
+* In your IDE, install the tcMenu library in Arduino IDE or [set up CMake/PlatformIO](https://github.com/TcMenu/tcLibraryDev/)
+* Browse the guides below or check the [API reference](/tcmenu/html/index.html)
 
-For professional assistance, [get help from the C++/Java/Flutter consultants who wrote tcMenu](https://www.thecoderscorner.com/support-services/consultancy/).
-
-For questions and community support, visit the [tcMenu GitHub Discussions](https://github.com/TcMenu/tcMenu/discussions), which the tcMenu team monitors.
+For questions and community support, visit [tcMenu GitHub Discussions](https://github.com/TcMenu/tcMenu/discussions). For professional assistance, [get help from the C++/Java/Flutter consultants who wrote tcMenu](https://www.thecoderscorner.com/support-services/consultancy/).
 
 ## Example embedded menu projects
 
