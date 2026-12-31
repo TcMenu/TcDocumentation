@@ -37,6 +37,7 @@ We've done our best to provide examples and starters for every board and API tha
 * [PicoSDK direct CMake examples](https://github.com/TcMenu/tcLibraryDev/tree/main/cmakeProject)
 * [STM32Cube direct CMake examples](https://github.com/TcMenu/stm32-examples)
 * [ESP32-IDF CMake examples (direct or with Arduino)](https://github.com/TcMenu/tcLibraryDev/tree/main/cmakeEsp32)
+* [Zephyr West direct CMake examples](https://github.com/TcMenu/zephyr-examples)
 * [Java examples and starter projects](https://github.com/TcMenu/tcmenu-examples-starters)
 
 ## Using the tcMenu library
