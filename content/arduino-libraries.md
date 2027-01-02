@@ -201,6 +201,7 @@ Should you need serial number management, (IE you have more than one board):
 
 Drawing specific:
 
+* `TC_KEYBOARD_BUTTON_SIZE` for touch screen only. The size of the scroll bar buttons in pixels when there's too many items to fit on the screen.
 * `NEED_32BIT_COLOR_T_ALPHA` use 32-bit colour information instead of 16-bit
 * `MINIMUM_CURSOR_SIZE` ensure that any cursor on a graphical display is at least this many pixels
 * `TC_TOUCH_DEBUG` turn on additional visual diagnotics for touch screens
